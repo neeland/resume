@@ -1,0 +1,60 @@
+Neelan Pather
+Data Science Manager  |  Qualified Actuary (Generative AI & Financial Services)
+Johannesburg, South Africa | +27 82 796 2719 | neelan.pather@gmail.com
+github.com/neeland | linkedin.com/in/neelan-pather
+
+PROFESSIONAL SUMMARY
+Data Science Manager and qualified actuary (Fellow of the Institute and Faculty of Actuaries, FIA; Chartered Enterprise Risk Actuary, CERA) with 14+ years in financial services. Specialises in Generative AI (Gen AI), applied machine learning, and financial risk modelling, leading delivery of production AI applications at scale across complex legacy insurance environments. Pairs technical depth in Python with a pragmatic grasp of the organisational change AI adoption requires. Currently driving Generative AI sales and servicing applications in short-term insurance.
+
+KEY SKILLS
+Programming & Data: Python, R, Java, Visual Basic for Applications (VBA), Excel
+Machine Learning & Generative AI: Applied Machine Learning, Generative AI (Gen AI), Large Language Model (LLM) applications, Automatic Speech Recognition (ASR), Predictive Maintenance / Digital Twin modelling
+Actuarial & Financial Risk: Financial Risk Modelling, Actuarial Valuation, Prophet, Enterprise Risk Management, Market-Risk Hedging, Pricing
+Leadership & Delivery: Technical Leadership, Data Science Team Management, Strategic Planning, Actuarial Consulting, Stakeholder Engagement
+
+WORK EXPERIENCE
+Data Science Manager — Old Mutual Insure, Johannesburg | Oct 2024 – Present
+Generative AI Sales & Servicing Applications Manager
+- Lead delivery of Generative AI (Gen AI) applications at scale across a complex legacy short-term insurance environment.
+- Built end-to-end quote automation for Personal and Commercial Lines.
+- Delivered a bulk book take-on workflow to streamline large-scale policy onboarding.
+- Produced market pricing insights to inform underwriting and pricing decisions.
+
+Data Science Manager (Consulting) — Analytix Engine, Johannesburg | Nov 2022 – Oct 2024
+Consulting Manager — Insurance & Banking
+- Managed data science specialist projects across insurance and banking clients as consulting manager.
+- Developed bespoke Python-based tools that enhanced customer acquisition, pricing, cross-selling, and retention strategies.
+
+Data Scientist — Elucidate AI, Johannesburg | Jan 2022 – Oct 2022
+Research & Development
+- Developed an Automatic Speech Recognition (ASR) system.
+- Built airtime-credit analytics models.
+
+Machine Learning Engineer — Kriterion AI, Johannesburg | Jun 2021 – Dec 2021
+Product Development
+- Developed a digital-twin predictive-maintenance system using generative AI.
+
+Actuarial Specialist — Complex Risk Products Valuation Analytics — Liberty, Johannesburg | Jan 2016 – Jan 2019
+Valuations Actuary
+- Owned quantification of approximately R7 billion of in-force liability.
+- Hedged earnings against market risk.
+- Led migration of valuation to a yield-curve basis across all risk products, engaging group-wide stakeholders on an approximately R300 million reserving impact and developing operational and market-risk controls.
+- Assessed valuation model-change impacts, including notable work on an Income Protection extended-formula Prophet model — among the most complex parts of the group valuation model, involving simultaneous modelling and assumption change.
+
+Actuarial Specialist — Complex Risk Product Development — Liberty, Johannesburg | Aug 2010 – Dec 2015
+- Implemented an as-and-when commission solution for the Lifestyle Protector product.
+- Redeveloped the valuation model and profit-tested proposed changes.
+- Served as the complex risk product quote-model expert.
+
+EDUCATION
+Master of Science (MSc), Computer Science — University of the Witwatersrand, Johannesburg | Dec 2022
+Dissertation: Exploring latent regularisation bias in disentangled representation learning.
+Bachelor of Business Science (BBusSci), Actuarial Science & Quantitative Finance — University of Cape Town, Cape Town | Dec 2009
+
+CERTIFICATIONS
+Fellow of the Institute and Faculty of Actuaries (FIA), UK — Life Insurance — Institute and Faculty of Actuaries | Dec 2018
+Chartered Enterprise Risk Actuary (CERA) — CERA Global Association | Dec 2018
+
+ADDITIONAL
+- Gallup CliftonStrengths — Top 5 themes.
+- References available on request.
