@@ -23,29 +23,29 @@
 /* The original resume, with its header, sidebar and photo set in glass.
    One colour family only: the blue of the photo, as light moving behind the panes. */
 :root {
-  --page: #f3f5fb;
-  --orb-1: #a9beff;   /* periwinkle, behind the photo and header */
-  --orb-2: #bfe3fb;   /* ice, upper right */
-  --orb-3: #c3cbe2;   /* slate, behind the sidebar */
-  --orb-4: #b4c6ff;   /* periwinkle, lower right */
+  --page: #f7f8fa;
+  --orb-1: #d2dbf6;   /* periwinkle, behind the photo and header */
+  --orb-2: #dde9f3;   /* ice, upper right */
+  --orb-3: #dfe2ea;   /* slate, behind the sidebar */
+  --orb-4: #d9e0f5;   /* periwinkle, lower right */
   --ink: #10131c;
   --ink-soft: #272b37;
   --seg-off: rgba(16,19,28,.16);
   --glass: linear-gradient(135deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.20) 42%, rgba(255,255,255,.34) 100%);
   --glass-edge: rgba(255,255,255,.85);
   --glass-shadow:
-    inset 0 1px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5), inset 0 0 28px rgba(255,255,255,.28), inset 0 -1px 0 rgba(120,140,210,.25),
-    0 34px 60px -34px rgba(28,44,120,.55), 0 10px 22px -14px rgba(28,44,120,.25);
+    inset 0 1px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5), inset 0 0 28px rgba(255,255,255,.28), inset 0 -1px 0 rgba(130,140,170,.20),
+    0 34px 60px -36px rgba(40,50,90,.40), 0 10px 22px -16px rgba(40,50,90,.16);
   --sheen: rgba(255,255,255,.42);
   --glare: rgba(255,255,255,.65);
   color-scheme: light;
 }
 [data-theme="night"] {
-  --page: #06070b;
-  --orb-1: #2f47a8;
-  --orb-2: #12456b;
-  --orb-3: #232a45;
-  --orb-4: #24388a;
+  --page: #0b0c0f;
+  --orb-1: #1d2848;
+  --orb-2: #16283a;
+  --orb-3: #1b1e29;
+  --orb-4: #1a2340;
   --ink: #f5f6fa;
   --ink-soft: #d3d6e0;
   --seg-off: rgba(255,255,255,.18);
@@ -93,8 +93,8 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
   border: 1px solid var(--glass-edge);
   border-radius: 22px;
   box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.04);
-  backdrop-filter: blur(30px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(30px) saturate(125%) brightness(1.03);
+  backdrop-filter: blur(30px) saturate(125%) brightness(1.03);
   transition: box-shadow .5s ease, border-color .5s ease;
 }
 /* a fixed diagonal sheen, and a highlight that follows the pointer */
@@ -199,12 +199,17 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
 @media print {
   html { font-size: 12.2px; }
   .dock { display: none; }
-  .backdrop { inset: 0; transform: none; }
-  .backdrop i { animation: none; }
-  .backdrop i:nth-child(1) { width: 150mm; height: 150mm; left: -42mm; top: -52mm; }
-  .backdrop i:nth-child(2) { width: 130mm; height: 130mm; left: 118mm; top: -62mm; }
-  .backdrop i:nth-child(3) { width: 130mm; height: 130mm; left: -50mm; top: 96mm; }
-  .backdrop i:nth-child(4) { width: 150mm; height: 150mm; left: 120mm; bottom: -80mm; }
+  /* Page 1 only, drawn as one box: separate orbs that cross the page edge get pushed onto page 2. */
+  .backdrop {
+    position: absolute; inset: 0 0 auto 0; height: 296mm; transform: none;
+    background:
+      radial-gradient(circle 75mm at 33mm 23mm, var(--orb-1) 20%, transparent),
+      radial-gradient(circle 65mm at 183mm 3mm, var(--orb-2) 10%, transparent),
+      radial-gradient(circle 65mm at 15mm 161mm, var(--orb-3) 10%, transparent),
+      radial-gradient(circle 75mm at 195mm 300mm, color-mix(in srgb, var(--orb-4) 55%, transparent), transparent),
+      var(--page);
+  }
+  .backdrop i { display: none; }
   .glass::after { display: none; }
   .hero { transform: none; }
   .sheet { --side: 50mm; max-width: none; width: 210mm; padding: 10mm 9mm 0 9mm; gap: 7mm 10mm; }
