@@ -176,7 +176,8 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
 .entry li { margin: .08rem 0; }
 .entry ul + h4 { margin-top: 1.5rem; }
 .entry p { margin-top: .5rem; }
-.entry .stack { margin-top: .9rem; }
+/* Indented to the bullet text, so it reads as part of the role above it. */
+.entry .stack { margin-top: .6rem; padding-left: 2.6rem; }
 .stack strong { color: var(--ink); font-weight: 700; }
 
 /* ── Controls (screen only) ─────────────────────────────────────────────── */
@@ -213,6 +214,7 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
   .skills { grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; }
   .main { padding: .8rem .4rem 0; }
   .entry ul { padding-left: 1.4rem; }
+  .entry .stack { padding-left: 1.4rem; }
   .backdrop i:nth-child(1) { left: -22rem; }
   .backdrop i:nth-child(3) { left: -20rem; }
 }
