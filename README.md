@@ -9,6 +9,7 @@ Live page: <https://neeland.github.io/resume/> (GitHub Pages, served from `main`
 | `Neelan_Pather_FIA_CERA_Actuary_Data_Science_Manager.html` | The designed resume: glass header, sidebar and photo, day and night modes. Open in a browser. Self-contained: the photo, fonts and the pages of the Gallup CliftonStrengths report (shown in an in-page viewer) are embedded as data URIs (sources kept in `assets/`). |
 | `Neelan_Pather_FIA_CERA_Actuary_Data_Science_Manager.pdf` | The same page as a two-page A4 PDF (day mode), flat: the glass effect is screen-only. `..._Night.pdf` is the night mode. |
 | `Neelan_Pather_Resume_ATS.pdf`, `Neelan_Pather_Resume.txt` | Single-column, parser-safe versions for upload portals and resume scanners. |
+| `Neelan_Pather.vcf` | The contact card behind the page's **Save to Contacts** button (vCard 3.0: name, Old Mutual Insure, Manager: Data Science, phone, email, links, photo). Edit the text lines by hand. |
 | `reference/` | The original PDF the design is based on. |
 
 ## Designed resume

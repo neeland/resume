@@ -131,6 +131,13 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
 .ico { width: 1em; height: 1em; margin-right: .45em; vertical-align: -.13em; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hero address span, .nb { white-space: nowrap; }
 
+.hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; }
+/* The contact card (Neelan_Pather.vcf): phones open it in Contacts, computers download it. Screen only. */
+.save-contact { flex: none; display: inline-flex; align-items: center; gap: .5em; padding: .5em 1.05em; border: 1px solid var(--seg-off); border-radius: 999px; background: var(--sheen); color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .25s, border-color .25s; }
+.save-contact:hover { border-color: var(--ink); }
+.save-contact:focus-visible { border-radius: 999px; }
+.save-contact svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
 .side { padding: 1.5rem 1.5rem 1.7rem; }
 .links { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .45rem; }
 .links a { display: inline-flex; align-items: center; gap: .65em; }
@@ -225,7 +232,7 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
 @page { size: A4; margin: 0; }
 @media print {
   html { font-size: 12.2px; }
-  .dock { display: none; }
+  .dock, .save-contact { display: none; }
   /* No glass on paper: flat page colour, no light behind it, no panes. The panes keep their
      padding and a transparent border so the layout and the page split stay as they are. */
   .backdrop { display: none; }
@@ -269,10 +276,15 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
       <h1>Neelan Pather FIA CERA</h1>
       <p class="role">Actuary Data Science Manager</p>
     </div>
+    <div class="hero-foot">
     <address>
       Johannesburg, South Africa<br>
       <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+27827962719">+27 82 796 2719</a></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg><a href="mailto:neelan.pather@gmail.com">neelan.pather@gmail.com</a></span>
     </address>
+    <a class="save-contact" id="save-contact" href="Neelan_Pather.vcf" download="Neelan Pather.vcf" type="text/vcard" title="Adds Neelan Pather to your contacts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 20v-1.500a4 4 0 0 0-4-4h-5a4 4 0 0 0-4 4V20M9 10.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM19 8v6M22 11h-6"/></svg>Save to Contacts
+    </a>
+    </div>
   </header>
 
   <aside class="side glass rise" style="--i:2">
@@ -513,6 +525,17 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
     });
     t.replaceWith(frag);
   });
+
+  // Save to Contacts: one contact card for every device, opened the way each device handles it best.
+  // iPhone and iPad show their "Create New Contact" sheet when the card is opened, so the download hint comes off;
+  // Android and computers download it, and opening the download adds it to the address book.
+  // A copy of this page opened from disk without the card beside it uses the published card.
+  (function () {
+    var link = document.getElementById('save-contact'), ua = navigator.userAgent;
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (location.protocol === 'file:') link.href = 'https://neeland.github.io/resume/Neelan_Pather.vcf';
+    if (ios) link.removeAttribute('download');
+  })();
 
   // Day / night.
   document.getElementById('mode').addEventListener('click', function () {
