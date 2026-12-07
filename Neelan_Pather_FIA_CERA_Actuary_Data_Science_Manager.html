@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neelan Pather FIA CERA — Actuary Data Science Manager</title>
+<meta name="description" content="Neelan Pather FIA CERA — Actuary and Data Science Manager, Johannesburg. Gen AI applications in financial services.">
+<script>
+  // Mode: ?theme=day|night wins (used for the PDF builds), then the saved choice, then the OS setting.
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('resume-mode'); } catch (e) {}
+    if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'night';
+    if (t === 'day' || t === 'night') document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); }
+
+/* The original resume, with its header, sidebar and photo set in glass.
+   One colour family only: the blue of the photo, as light moving behind the panes. */
+:root {
+  --page: #f7f8fa;
+  --orb-1: #d2dbf6;   /* periwinkle, behind the photo and header */
+  --orb-2: #dde9f3;   /* ice, upper right */
+  --orb-3: #dfe2ea;   /* slate, behind the sidebar */
+  --orb-4: #d9e0f5;   /* periwinkle, lower right */
+  --ink: #10131c;
+  --ink-soft: #272b37;
+  --seg-off: rgba(16,19,28,.16);
+  --glass: linear-gradient(135deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.20) 42%, rgba(255,255,255,.34) 100%);
+  --glass-edge: rgba(255,255,255,.85);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5), inset 0 0 28px rgba(255,255,255,.28), inset 0 -1px 0 rgba(130,140,170,.20),
+    0 34px 60px -36px rgba(40,50,90,.40), 0 10px 22px -16px rgba(40,50,90,.16);
+  --sheen: rgba(255,255,255,.42);
+  --glare: rgba(255,255,255,.65);
+  color-scheme: light;
+}
+[data-theme="night"] {
+  --page: #0b0c0f;
+  --orb-1: #1d2848;
+  --orb-2: #16283a;
+  --orb-3: #1b1e29;
+  --orb-4: #1a2340;
+  --ink: #f5f6fa;
+  --ink-soft: #d3d6e0;
+  --seg-off: rgba(255,255,255,.18);
+  --glass: linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 42%, rgba(255,255,255,.08) 100%);
+  --glass-edge: rgba(255,255,255,.20);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34), inset 1px 0 0 rgba(255,255,255,.10), inset 0 0 28px rgba(255,255,255,.04), inset 0 -1px 0 rgba(255,255,255,.05),
+    0 34px 60px -30px rgba(0,0,0,.9), 0 10px 22px -14px rgba(0,0,0,.6);
+  --sheen: rgba(255,255,255,.07);
+  --glare: rgba(255,255,255,.12);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; background: var(--page); }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+html, body, .backdrop { transition: background-color .5s ease, color .5s ease; }
+a { color: inherit; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; }
+
+/* ── Backdrop: light for the glass to bend ──────────────────────────────── */
+.backdrop { position: fixed; inset: -4rem; z-index: -1; overflow: hidden; background: var(--page); transform: translate(calc(var(--px, 0) * -1.6rem), calc(var(--py, 0) * -1.6rem)); transition: transform .6s cubic-bezier(.2,.7,.2,1), background-color .5s ease; }
+.backdrop i { position: absolute; border-radius: 50%; }
+.backdrop i:nth-child(1) { width: 46rem; height: 46rem; left: calc(50% - 44rem); top: -14rem; background: radial-gradient(closest-side, var(--orb-1) 20%, transparent); animation: float-a 22s ease-in-out infinite alternate; }
+.backdrop i:nth-child(2) { width: 40rem; height: 40rem; left: calc(50% + 2rem); top: -16rem; background: radial-gradient(closest-side, var(--orb-2) 10%, transparent); animation: float-b 27s ease-in-out infinite alternate; }
+.backdrop i:nth-child(3) { width: 38rem; height: 38rem; left: calc(50% - 46rem); top: 26rem; background: radial-gradient(closest-side, var(--orb-3) 10%, transparent); animation: float-b 31s ease-in-out infinite alternate-reverse; }
+.backdrop i:nth-child(4) { width: 44rem; height: 44rem; left: calc(50% + 8rem); bottom: -22rem; background: radial-gradient(closest-side, var(--orb-4), transparent); opacity: .55; animation: float-a 35s ease-in-out infinite alternate-reverse; }
+@keyframes float-a { to { transform: translate(7rem, 4rem) scale(1.1); } }
+@keyframes float-b { to { transform: translate(-6rem, 5rem) scale(.94); } }
+
+/* ── Glass ──────────────────────────────────────────────────────────────── */
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(30px) saturate(125%) brightness(1.03);
+  backdrop-filter: blur(30px) saturate(125%) brightness(1.03);
+  transition: box-shadow .5s ease, border-color .5s ease;
+}
+/* a fixed diagonal sheen, and a highlight that follows the pointer */
+.glass::before, .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.glass::before { background: linear-gradient(112deg, transparent 28%, var(--sheen) 41%, transparent 47%, transparent 62%, var(--sheen) 68%, transparent 71%); opacity: .55; }
+.glass::after { background: radial-gradient(380px circle at var(--mx, 30%) var(--my, 0%), var(--glare), transparent 70%); opacity: 0; transition: opacity .4s; }
+.glass:hover::after { opacity: 1; }
+.glass > * { position: relative; z-index: 1; }
+
+/* ── Layout: the original's proportions ─────────────────────────────────── */
+.sheet {
+  --side: 15rem;
+  max-width: 62rem; margin: 0 auto; padding: 3.6rem 1.6rem 5rem;
+  display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: 2.2rem 2.6rem;
+  align-items: start;
+}
+.photo { justify-self: center; align-self: center; width: 14rem; aspect-ratio: 1; padding: .55rem; border-radius: 50%; }
+.photo::before { display: none; }
+.photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+.hero {
+  align-self: stretch; margin-left: -1.2rem; padding: 2.1rem 2.5rem 1.9rem;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+}
+.hero h1 { font-size: 2.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -.012em; }
+.hero .role { margin: .3rem 0 0; font-size: 1.6rem; line-height: 1.25; font-weight: 400; color: var(--ink-soft); }
+.hero address { font-style: normal; }
+.hero address span + span::before, .ref span + span::before { content: "·"; margin: 0 .5em; }
+.hero address span, .nb { white-space: nowrap; }
+
+.side { padding: 1.5rem 1.5rem 1.7rem; }
+.links { display: flex; align-items: center; gap: .65em; margin: 0 0 1.25rem; }
+.links svg { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.side h2 { font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
+.side p { margin: 0 0 1.2rem; }
+.side p.links { margin-bottom: 1.25rem; }
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.skills span { display: block; margin-bottom: .3rem; color: var(--ink-soft); font-size: .95rem; }
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.meter i { height: 4px; border-radius: 4px; background: var(--seg-off); box-shadow: inset 0 1px 1px rgba(0,0,0,.08); overflow: hidden; }
+.meter i.on::after { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--ink); transform-origin: left; }
+
+.main { position: relative; display: grid; gap: 1.9rem; min-width: 0; padding: .4rem 0 0 .2rem; } /* positioned so PDF text is written in reading order */
+.card > h2 { margin-bottom: .55rem; font-size: 1.7rem; font-weight: 600; letter-spacing: -.005em; }
+.card p { margin: 0; }
+.card p + p { margin-top: 2.2rem; }
+
+.entry { break-inside: avoid; margin-top: 1.15rem; }
+.card > h2 + .entry { margin-top: 0; }
+.entry h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
+.entry time { display: block; margin-top: .2rem; font-variant-numeric: tabular-nums; }
+.entry h4 { margin: .75rem 0 0; font-size: .95rem; font-weight: 700; }
+.entry h4 + ul { margin-top: 1.3rem; }
+.entry ul { margin: .5rem 0 0; padding-left: 2.6rem; }
+.entry ul ul { margin: 0; padding-left: 2rem; list-style: disc; }
+.entry li { margin: .08rem 0; }
+.entry ul + h4 { margin-top: 1.5rem; }
+.entry p { margin-top: .5rem; }
+
+/* ── Controls (screen only) ─────────────────────────────────────────────── */
+.dock { position: fixed; top: 1rem; right: 1rem; z-index: 5; display: flex; padding: .25rem; border-radius: 999px; }
+.dock::before { display: none; }
+.dock button {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .45em; padding: .5em 1em; border-radius: 999px;
+  font: 500 .85rem "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; color: var(--ink); transition: background .25s;
+}
+.dock button:hover { background: var(--sheen); }
+.dock button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.dock svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock .to-night, .dock .to-day { display: inline-flex; align-items: center; gap: .45em; }
+[data-theme="night"] .dock .to-night, [data-theme="day"] .dock .to-day { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+  @keyframes rise { from { opacity: 0; translate: 0 14px; scale: .985; } }
+  .meter i.on::after { animation: fill .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(500ms + var(--n) * 50ms); }
+  @keyframes fill { from { transform: scaleX(0); } }
+}
+@media (prefers-reduced-motion: reduce) { .backdrop, .backdrop i { animation: none; transform: none; } .hero { transform: none; } }
+
+/* ── Small screens ──────────────────────────────────────────────────────── */
+@media screen and (max-width: 820px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); padding: 4.8rem 1.1rem 3rem; gap: 1.5rem; }
+  .photo { width: 11rem; }
+  .hero { margin-left: 0; padding: 1.6rem 1.5rem; transform: none; }
+  .hero h1 { font-size: 2rem; }
+  .hero .role { font-size: 1.3rem; }
+  .hero address span { display: block; }
+  .hero address span + span::before { content: none; }
+  .hero address br { display: none; }
+  .skills { grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; }
+  .main { padding: .8rem .4rem 0; }
+  .entry ul { padding-left: 1.4rem; }
+  .backdrop i:nth-child(1) { left: -22rem; }
+  .backdrop i:nth-child(3) { left: -20rem; }
+}
+
+/* ── Print / PDF: two A4 pages, split where the original splits ─────────── */
+@page { size: A4; margin: 0; }
+@media print {
+  html { font-size: 12.2px; }
+  .dock { display: none; }
+  /* Page 1 only, drawn as one box: separate orbs that cross the page edge get pushed onto page 2. */
+  .backdrop {
+    position: absolute; inset: 0 0 auto 0; height: 296mm; transform: none;
+    background:
+      radial-gradient(circle 75mm at 33mm 23mm, var(--orb-1) 20%, transparent),
+      radial-gradient(circle 65mm at 183mm 3mm, var(--orb-2) 10%, transparent),
+      radial-gradient(circle 65mm at 15mm 161mm, var(--orb-3) 10%, transparent),
+      radial-gradient(circle 75mm at 195mm 300mm, color-mix(in srgb, var(--orb-4) 55%, transparent), transparent),
+      var(--page);
+  }
+  .backdrop i { display: none; }
+  .glass::after { display: none; }
+  .hero { transform: none; }
+  .sheet { --side: 50mm; max-width: none; width: 210mm; padding: 10mm 9mm 0 9mm; gap: 7mm 10mm; }
+  .photo { width: 48mm; padding: 1.800mm; }
+  .hero { margin-left: -4mm; }
+  .side { padding: 5mm 4.500mm 5.500mm; }
+  .main { padding-left: 2mm; }
+  .entry.break { break-before: page; margin-top: 0; padding-top: 16mm; }
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<nav class="dock glass" aria-label="Page controls">
+  <button type="button" id="mode" aria-label="Switch between day and night mode">
+    <span class="to-night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.500a6.500 6.500 0 0 0 10 10z"/></svg>Night</span>
+    <span class="to-day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M2.500 12h2M19.500 12h2M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>Day</span>
+  </button>
+  <button type="button" id="pdf" title="Opens the print dialog — choose “Save as PDF”">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5.500 20h13"/></svg>Convert to PDF
+  </button>
+</nav>
+
+<div class="sheet">
+  <div class="photo glass rise" style="--i:0">
+    <img src="assets/profile.png" alt="Portrait of Neelan Pather" width="411" height="419">
+  </div>
+
+  <header class="hero glass rise" style="--i:1">
+    <div>
+      <h1>Neelan Pather FIA CERA</h1>
+      <p class="role">Actuary Data Science Manager</p>
+    </div>
+    <address>
+      Johannesburg, South Africa<br>
+      <span><a href="tel:+27827962719">+27 82 796 2719</a></span><span><a href="mailto:neelan.pather@gmail.com">neelan.pather@gmail.com</a></span>
+    </address>
+  </header>
+
+  <aside class="side glass rise" style="--i:2">
+    <p class="links">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7.500H7a4.500 4.500 0 0 0 0 9h3M14 7.500h3a4.500 4.500 0 0 1 0 9h-3M8 12h8"/></svg>
+      <span><a href="https://www.linkedin.com/in/neelanpather/">LinkedIn</a>, <a href="https://x.com/neelanpather">X</a>, <a href="https://github.com/neeland">GitHub</a></span>
+    </p>
+
+    <h2>Nationality</h2>
+    <p>South African</p>
+
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li data-level="5">Technical Leadership</li>
+      <li data-level="5">Financial Risk Modelling</li>
+      <li data-level="5">Generative AI</li>
+      <li data-level="5">Applied Machine Learning</li>
+      <li data-level="5">Strategic Planning</li>
+      <li data-level="5">Actuarial Consulting</li>
+      <li data-level="5">Python</li>
+      <li data-level="5">Prophet</li>
+      <li data-level="5">VBA</li>
+      <li data-level="5">Excel</li>
+      <li data-level="4">R</li>
+      <li data-level="3">Java</li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <section class="card rise" style="--i:3">
+      <h2>Profile</h2>
+      <p class="lede">Driving modernisation of financial services through Gen AI Applications. Balances enthusiasm for AI's potential with a pragmatic understanding of the organisational change required for continued success. Currently working on Gen AI Sales Applications in short-term insurance.</p>
+      <p><a href="https://www.dropbox.com/scl/fi/rli3udqrdc4qz833858oc/Pather-Neelan-SF_TOP_5.pdf?rlkey=qggdo1rs9r1gbjrf4cy83mtgr&st=msdisemx&dl=0">Gallup Clifton Strengths Top 5</a></p>
+    </section>
+
+    <section class="card rise" style="--i:4">
+      <h2>References</h2>
+      <p class="ref">FC de Vos, Director from PWC<br>
+        <span><a href="tel:+27844289876">+27 84 428 9876</a></span><span><a href="mailto:fc.de.vos@pwc.com">fc.de.vos@pwc.com</a></span></p>
+    </section>
+
+    <section class="card rise" style="--i:5">
+      <h2>Employment History</h2>
+
+      <article class="entry">
+        <h3>Manager: Data Science, Old Mutual Insure, Johannesburg</h3>
+        <time>Oct 2024 — Present</time>
+        <h4>Gen AI Sales &amp; Servicing Applications Manager</h4>
+        <ul>
+          <li>Gen AI applications at scale, across complex legacy environment
+            <ul>
+              <li>Personal and Commercial Lines End-to-End Quote Automation</li>
+              <li>Bulk Book Take-on Workflow</li>
+              <li>Market Pricing Insights</li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <h3>Data Science Manager, Analytix Engine, Johannesburg</h3>
+        <time>Nov 2022 — Oct 2024</time>
+        <h4>Consulting Manager</h4>
+        <ul>
+          <li>Insurance and Banking data science specialist project manager</li>
+          <li>Developed bespoke Python-based tools, enhancing acquisition, pricing, cross-selling strategies and retention</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <h3>Data Scientist, Elucidate AI, Johannesburg</h3>
+        <time>Jan 2022 — Oct 2022</time>
+        <h4>Research and Development</h4>
+        <ul>
+          <li>Development of automatic speech recognition system</li>
+          <li>Airtime credit analytics modelling</li>
+        </ul>
+      </article>
+<article class="entry break">
+        <h3>Machine Learning Engineer, Kriterion AI, Johannesburg</h3>
+        <time>Jun 2021 — Dec 2021</time>
+        <h4>Product Development</h4>
+        <ul>
+          <li>Development of a digital twin predictive maintenance generative AI system</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <h3>Actuarial Specialist - Complex Risk Products Valuation Analytics, Liberty, Johannesburg</h3>
+        <time>Jan 2016 — Jan 2019</time>
+        <h4>Valuations Actuary</h4>
+        <ul>
+          <li>Ownership of quantification of ~R 7 billion In-force liability</li>
+          <li>Hedging earnings’ market risk</li>
+        </ul>
+        <h4>Moving valuation to yield curve for all risk products</h4>
+        <ul>
+          <li>Group-wide stakeholder engagement with ~R 300 million reserving impact</li>
+          <li>Developed operational and market risk controls</li>
+        </ul>
+        <h4>Assessing valuation model change impacts</h4>
+        <ul>
+          <li>Notable work on Income Protection extended-formula Prophet model</li>
+          <li>Arguably, the most complex part of group valuation model, involving simultaneous modelling and assumption change</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <h3>Actuarial Specialist - Complex Risk Product Development, Liberty, Johannesburg</h3>
+        <time>Aug 2010 — Dec 2015</time>
+        <ul>
+          <li>Implementing an as-and-when commission solution for Lifestyle Protector</li>
+          <li>Redeveloping valuation model and profit tested proposed changes</li>
+          <li>Complex Risk Product quote model expert</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card rise" style="--i:7">
+      <h2>Education</h2>
+
+      <article class="entry">
+        <h3>M Sc: Computer Science, University of the Witwatersrand, Johannesburg</h3>
+        <time>Dec 2022</time>
+        <p><a href="https://www.dropbox.com/scl/fi/zc8v3ugj8xpr6oj0vmncz/MSc_Research_Report.pdf?rlkey=lvysdaa91m0wz6hwp1jlee4d8&st=qrruyzhj&dl=0">Exploring latent regularisation bias in disentangled representation learning</a></p>
+      </article>
+
+      <article class="entry">
+        <h3>CERA, CERA Global Association</h3>
+        <time>Dec 2018</time>
+      </article>
+
+      <article class="entry">
+        <h3>Life Insurance Fellow, Institute and Faculty of Actuaries (UK)</h3>
+        <time>Dec 2018</time>
+      </article>
+
+      <article class="entry">
+        <h3>B Bus Sci: Actuarial Science, Quantitative Finance, University of Cape Town, Cape Town</h3>
+        <time>Dec 2009</time>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // Skill meters: five segments, data-level of them lit.
+  document.querySelectorAll('.skills li').forEach(function (li) {
+    var level = +li.dataset.level, name = li.textContent;
+    li.textContent = '';
+    var label = document.createElement('span'); label.textContent = name;
+    var meter = document.createElement('div'); meter.className = 'meter';
+    meter.setAttribute('role', 'img'); meter.setAttribute('aria-label', level + ' out of 5');
+    for (var n = 0; n < 5; n++) {
+      var seg = document.createElement('i');
+      if (n < level) seg.className = 'on';
+      seg.style.setProperty('--n', n);
+      meter.appendChild(seg);
+    }
+    li.append(label, meter);
+  });
+
+  // Glare follows the pointer over each pane.
+  document.querySelectorAll('.glass').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Depth: the backdrop drifts against the pointer and the header pane tilts toward it.
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    var backdrop = document.querySelector('.backdrop'), hero = document.querySelector('.hero');
+    addEventListener('pointermove', function (e) {
+      backdrop.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+      backdrop.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+    });
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 5).toFixed(2) + 'deg');
+      hero.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -5).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', function () { hero.style.setProperty('--rx', '0deg'); hero.style.setProperty('--ry', '0deg'); });
+  }
+
+  // Keep hyphenated terms on one line, so text extractors never read "short-" + "term" as "shortterm".
+  var walker = document.createTreeWalker(document.querySelector('.main'), NodeFilter.SHOW_TEXT), nodes = [], node;
+  while ((node = walker.nextNode())) if (/\w-\w/.test(node.nodeValue)) nodes.push(node);
+  nodes.forEach(function (t) {
+    var frag = document.createDocumentFragment();
+    t.nodeValue.split(/(\w+(?:-\w+)+)/).forEach(function (part, i) {
+      if (i % 2) { var nb = document.createElement('span'); nb.className = 'nb'; nb.textContent = part; frag.appendChild(nb); }
+      else if (part) frag.appendChild(document.createTextNode(part));
+    });
+    t.replaceWith(frag);
+  });
+
+  // Day / night.
+  document.getElementById('mode').addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+    try { localStorage.setItem('resume-mode', root.dataset.theme); } catch (e) {}
+  });
+
+  // Convert to PDF: the print stylesheet lays the page out as two A4 pages in the current mode;
+  // the browser's print dialog saves it ("Save as PDF").
+  document.getElementById('pdf').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

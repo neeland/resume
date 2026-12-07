@@ -1,8 +1,7 @@
-"""Resume content — the single source of truth for both the ATS and the
-designed (two-column, with photo) renderers.
+"""Resume content for the ATS (single-column, parser-safe) build.
 
-Plain text only here; each renderer applies its own styling. Update a detail
-once and rebuild both PDFs with `python build.py`.
+Plain text only here; build_ats.py applies the styling. Update a detail and
+rebuild with `python build_ats.py`. The designed HTML resume keeps its own wording.
 
 NOTE: set LINKEDIN to your real profile handle before sending.
 """
@@ -29,8 +28,6 @@ SUMMARY = (
     "Generative AI sales and servicing applications in short-term insurance."
 )
 
-# Grouped skills (ATS renderer uses the groups; designed sidebar uses the flat
-# list in SKILLS_FLAT for a compact column).
 SKILLS = [
     ("Programming & Data", "Python, R, Java, Visual Basic for Applications (VBA), Excel"),
     (
@@ -49,18 +46,6 @@ SKILLS = [
         "Technical Leadership, Data Science Team Management, Strategic Planning, "
         "Actuarial Consulting, Stakeholder Engagement",
     ),
-]
-
-SKILLS_FLAT = [
-    "Technical Leadership",
-    "Financial Risk Modelling",
-    "Generative AI (Gen AI)",
-    "Applied Machine Learning",
-    "Strategic Planning",
-    "Actuarial Consulting",
-    "Python",
-    "Prophet",
-    "R · Java · VBA · Excel",
 ]
 
 EXPERIENCE = [
