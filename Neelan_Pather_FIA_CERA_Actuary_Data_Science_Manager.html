@@ -188,14 +188,16 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
 /* Indented to the bullet text, so it reads as part of the role above it. */
 .entry .stack { margin-top: .6rem; padding-left: 2.6rem; }
 .stack strong { color: var(--ink); font-weight: 700; }
-/* Organisation logos (assets/logos): the real marks, each in the same square, greyed until the entry is hovered.
-   At night each sits on a pale tile, so dark marks stay legible. */
-.entry { position: relative; }
-.entry .mark { position: absolute; top: 0; right: 0; width: 2.6rem; height: 2.6rem; padding: .2rem; border-radius: .55rem; object-fit: contain; filter: grayscale(1); opacity: .45; transition: filter .3s ease, opacity .3s ease; }
+/* Organisation logos (assets/logos): the real marks, each in the same square, set to the left of the entry as its bullet.
+   Greyed until the entry is hovered; at night each sits on a pale tile, so dark marks stay legible. */
+.entry:has(> .mark) { position: relative; padding-left: 3.4rem; }
+.entry .mark { position: absolute; top: 0; left: 0; width: 2.5rem; height: 2.5rem; padding: .2rem; border-radius: .55rem; object-fit: contain; filter: grayscale(1); opacity: .5; transition: filter .3s ease, opacity .3s ease; }
 .entry:hover .mark { filter: none; opacity: 1; }
 [data-theme="night"] .entry .mark { background: #eef0f4; opacity: .5; }
 [data-theme="night"] .entry:hover .mark { opacity: 1; }
-.entry .mark + h3 { padding-right: 3.4rem; }
+.entry:has(> .mark) ul { padding-left: 1.3rem; }
+.entry:has(> .mark) ul ul { padding-left: 1.3rem; }
+.entry:has(> .mark) .stack { padding-left: 1.3rem; }
 .entry h3 a { text-decoration-color: var(--seg-off); }
 .entry h3 a:hover { text-decoration-color: currentColor; }
 
@@ -234,6 +236,9 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
   .main { padding: .8rem .4rem 0; }
   .entry ul { padding-left: 1.4rem; }
   .entry .stack { padding-left: 1.4rem; }
+  .entry:has(> .mark) { padding-left: 2.8rem; }
+  .entry .mark { width: 2.1rem; height: 2.1rem; }
+  .entry:has(> .mark) ul, .entry:has(> .mark) .stack { padding-left: 1.1rem; }
   .backdrop i:nth-child(1) { left: -22rem; }
   .backdrop i:nth-child(3) { left: -20rem; }
 }
@@ -260,7 +265,7 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; }
   .entry ul + h4 { margin-top: 1rem; }
   .entry { margin-top: .95rem; }
   .entry.break { break-before: page; margin-top: 0; padding-top: 10mm; }
-  .entry.break .mark { top: calc(10mm + .1rem); }
+  .entry.break .mark { top: 10mm; }
 }
 </style>
 </head>
