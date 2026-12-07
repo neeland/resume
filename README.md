@@ -4,7 +4,7 @@ Resume for **Neelan Pather**, in two forms.
 
 | File | Use it for |
 | --- | --- |
-| `Neelan_Pather_FIA_CERA_Actuary_Data_Science_Manager.html` | The designed resume: glass header, sidebar and photo, day and night modes. Open in a browser. Needs `assets/` next to it. |
+| `Neelan_Pather_FIA_CERA_Actuary_Data_Science_Manager.html` | The designed resume: glass header, sidebar and photo, day and night modes. Open in a browser. Self-contained: the photo and fonts are embedded as data URIs (sources kept in `assets/`). |
 | `Neelan_Pather_FIA_CERA_Actuary_Data_Science_Manager.pdf` | The same page as a two-page A4 PDF (day mode). `..._Night.pdf` is the night mode. |
 | `Neelan_Pather_Resume_ATS.pdf`, `Neelan_Pather_Resume.txt` | Single-column, parser-safe versions for upload portals and resume scanners. |
 | `reference/` | The original PDF the design is based on. |
