@@ -2,6 +2,8 @@
 
 Resume for **Neelan Pather**, in two forms.
 
+Live page: <https://neeland.github.io/resume/> (GitHub Pages, served from `main`; `index.html` forwards to the designed resume).
+
 | File | Use it for |
 | --- | --- |
 | `Neelan_Pather_FIA_CERA_Actuary_Data_Science_Manager.html` | The designed resume: glass header, sidebar and photo, day and night modes. Open in a browser. Self-contained: the photo, fonts and the pages of the Gallup CliftonStrengths report (shown in an in-page viewer) are embedded as data URIs (sources kept in `assets/`). |
