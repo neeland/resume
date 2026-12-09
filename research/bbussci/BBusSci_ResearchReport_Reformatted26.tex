@@ -1,773 +1,284 @@
-% Examining South African Long-Term Implied Equity Volatility
-% Neelan Pather, BBusSci Quantitative Finance Project (BUS 4084H), University of Cape Town, 2008.
+%=====================================================================
+%   Examining South African Long-Term Implied Equity Volatility
+%   Neelan Pather (PTHNEE001), Quantitative Finance Project (BUS 4084H)
+%   University of Cape Town, 2008
+%---------------------------------------------------------------------
+%   Re-typeset on the UCT thesis LaTeX template published by the
+%   Department of Electrical Engineering, University of Cape Town
+%   (github.com/UCT-EEE-department/uct-thesis-template, July 2026):
+%   its book layout, EB Garamond type, 1.5 cm margins, title page,
+%   declaration page, contents, caption and table styles.
 %
-% Re-typeset in LaTeX from the original Word document. The wording is the original's,
-% word for word (its spelling included); only the layout is new. Figures are cropped,
-% as vectors, from the original PDF.
+%   The wording is the original report's, word for word, its spelling
+%   included. Figures are cropped, as vectors, from the original PDF.
+%   The figure and table numbers are the original's.
 %
-% Build: tectonic BBusSci_ResearchReport_Reformatted26.tex     (XeLaTeX; fonts: TeX Gyre Termes)
+%   Build:  tectonic BBusSci_ResearchReport_Reformatted26.tex
+%           (or pdflatex, twice)
+%   Text:   body.tex (Sections 1-6), refs.tex (References)
+%=====================================================================
+\documentclass[a4paper,11pt,oneside]{book}
 
-\documentclass[12pt,a4paper]{article}
-
-\usepackage[a4paper,margin=1in,footskip=0.5in]{geometry}
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\setmathfont{texgyretermes-math.otf}
-\newfontfamily\coverfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
-\usepackage{microtype}
+%---------------------------------------------------------------------
+%   PACKAGES (from the UCT template's 0_main.tex)
+%---------------------------------------------------------------------
+\usepackage[british]{babel}
 \usepackage{setspace}
-\setstretch{1.3}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[bottom]{footmisc}
+\usepackage{tocloft}
+\usepackage{calc}
+\usepackage{fix-cm}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{ebgaramond}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{booktabs}
-\usepackage{multirow}
+\usepackage{caption}
 \usepackage{array}
-\usepackage{xcolor}
-\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
 \usepackage{enumitem}
-\usepackage[hang,flushmargin]{footmisc}
-\usepackage[hidelinks,pdfusetitle]{hyperref}
-\hypersetup{
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks,
   pdftitle={Examining South African Long-Term Implied Equity Volatility},
   pdfauthor={Neelan Pather},
-  pdfsubject={Quantitative Finance Project (BUS 4084H), University of Cape Town},
-  pdfkeywords={South African long-term implied equity volatility, Embedded Derivatives, PGN 110, JSE Top 40, unconditional volatility}
-}
+  pdfsubject={Quantitative Finance Project (BUS 4084H), University of Cape Town, 2008},
+  pdfkeywords={South African long-term implied equity volatility, Embedded Derivatives, PGN 110, JSE Top 40 idiosyncrasies, unconditional volatility}}
 
 \graphicspath{{figures/}}
-\definecolor{uctblue}{HTML}{1F4E79}
-\definecolor{uctsky}{HTML}{5B9BD5}
-\definecolor{uctbar}{HTML}{9DC3E6}
-\definecolor{uctpale}{HTML}{DEEAF6}
-\definecolor{sigred}{HTML}{C0392B}
-\definecolor{rulegrey}{HTML}{A6A6A6}
 
+%---------------------------------------------------------------------
+%   DOCUMENT PROPERTIES (as in the template's 0_documentproperties.tex)
+%---------------------------------------------------------------------
+\newcommand{\titl}{Examining South African Long-Term Implied Equity Volatility}
+\newcommand{\subtitle}{Quantitative Finance Project (BUS 4084H)}
+\newcommand{\auth}{Neelan \textbf{Pather}}
+\newcommand{\studentnumber}{PTHNEE001}
+\newcommand{\uni}{University of Cape Town}
+\newcommand{\city}{Rondebosch, Cape Town}
+\newcommand{\country}{South Africa}
+\newcommand{\thesisyear}{2008}
+\newcommand{\key}{South African long-term implied equity volatility, Embedded Derivatives, PGN 110, JSE Top 40 idiosyncrasies, unconditional volatility}
+\newcommand{\logo}{\includegraphics[height=3.5cm]{logo_uct.png}}
+
+\setlength{\parskip}{10pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.6\baselineskip}
-\setlist[itemize]{label=$\circ$,leftmargin=2.2em,itemsep=0.15em,topsep=0.2em}
-\setlength{\abovedisplayskip}{0.8em}
-\setlength{\belowdisplayskip}{0.8em}
 
-% ---- Headings: the original numbering and wording, typed by hand ---------------
-\newcommand{\Section}[2]{\clearpage\phantomsection\label{#1}%
-  {\large\bfseries\itshape #2\par}\vspace{0.4\baselineskip}}
-\newcommand{\Sub}[2]{\par\addvspace{0.5\baselineskip}\phantomsection\label{#1}%
-  {\itshape #2\par}\nopagebreak}
-\newcommand{\SubSub}[2]{\Sub{#1}{#2}}
+\captionsetup{width=0.8\textwidth, font=footnotesize, labelfont=bf}
 
-% ---- Contents: the original entries, with live page numbers --------------------
-\newcommand{\tocsec}[2]{\par\addvspace{0.9em}\noindent
-  \hyperref[#1]{\itshape #2}\nobreak\dotfill\nobreak\hyperref[#1]{Page~\pageref*{#1}}\par}
-\newcommand{\tocsub}[3][0em]{\par\noindent\hspace*{#1}%
-  \hyperref[#2]{#3}\nobreak\hfill\nobreak\hyperref[#2]{\pageref*{#2}}\par}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
 
-% ---- Figures and tables ---------------------------------------------------------
-% \Fig{label line}{second caption line or empty}{file}{width}
-\newcommand{\Fig}[4]{\begin{figure}[H]
-  {\itshape #1\par}\ifx&#2&\else{\itshape #2\par}\fi
-  \vspace{0.3em}\centering\includegraphics[width=#4]{#3}\end{figure}}
-\newcommand{\TabCap}[1]{{\raggedright\itshape #1\par}\vspace{0.5em}}
+\newcommand*{\signature}[1]{%
+    \par\noindent\makebox[8cm]{\hrulefill}
+    \par\noindent\makebox[8cm][l]{#1}}
+
+% Contents (template's tocloft settings)
+\renewcommand{\cftchapfont}{\normalfont\bfseries}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont\bfseries}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\setlength{\cftbeforechapskip}{5pt}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftsubsecdotsep}{\cftdotsep}
+\renewcommand{\cftchappresnum}{\chaptername\space}
+\setlength{\cftchapnumwidth}{\widthof{\textbf{Appendix~999~}}}
+\setlength{\cftfignumwidth}{\widthof{5.3.3.3.1\quad}}
+\setlength{\cfttabnumwidth}{\widthof{5.3.3.3.1\quad}}
+\makeatletter
+\g@addto@macro\appendix{%
+  \addtocontents{toc}{%
+    \protect\renewcommand{\protect\cftchappresnum}{\appendixname\space}}}
+\makeatother
+
+% Chapter headings (template)
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\raggedright}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{10pt}{40pt}
+
+% The original report calls its chapters "Sections", and numbers to 5.3.3.4
+\addto\captionsbritish{\renewcommand{\chaptername}{Section}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Tables (template rule weights)
+\setlength{\heavyrulewidth}{2.25pt}
+\setlength{\lightrulewidth}{1pt}
+\setlength{\cmidrulewidth}{0.5pt}
+\newcommand{\tabsetup}{\small\addfontfeatures{Numbers={Lining,Monospaced}}\renewcommand{\arraystretch}{1.2}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{2.35cm}}
+
+% The original's own figure and table numbers (e.g. Figure 4.1.1, Table 5.3.3.1.1)
+\newcommand{\FigNum}[1]{\renewcommand{\thefigure}{#1}}
+\newcommand{\TabNum}[1]{\renewcommand{\thetable}{#1}}
+
+% Significant p-values, in red as in the original
+\definecolor{sigred}{HTML}{B03A2E}
 \newcommand{\sig}[1]{\textcolor{sigred}{#1}}
 \newcommand{\kT}{(\textit{k},\textit{T})}
-\newcolumntype{R}{>{\raggedleft\arraybackslash}p{2.55cm}}
-\newcommand{\tabsetup}{\centering\setstretch{1.0}\small\renewcommand{\arraystretch}{1.25}}
 
+%=====================================================================
 \begin{document}
-\pagenumbering{roman}\pagestyle{empty}
+%=====================================================================
+%   TITLE PAGE (template's 0_titlepage.tex)
+%=====================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    \begin{Huge}
+        \bfseries\titl\par
+        \vskip 0.2cm
+    \end{Huge}
+    \begin{Large}
+        \subtitle\\*
+        \vskip 1.6cm
+    \end{Large}
+    \logo
 
-% =================================================================================
-% Cover
-% =================================================================================
-\begingroup
-\begin{tikzpicture}[remember picture,overlay]
-  \fill[uctbar] ([yshift=-1.25cm]current page.north west) rectangle ([yshift=-1.9cm]current page.north east);
-\end{tikzpicture}
-\vspace*{0.1cm}
-\begin{minipage}[c]{0.66\textwidth}
-  {\fontsize{16}{24}\selectfont\color{uctblue}
-  Neelan Pather (PTHNEE001)\\[0.2em]
-  Quantitative Finance Project (BUS 4084H)\par}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.32\textwidth}\raggedleft
-  \includegraphics[height=2.6cm]{uct_crest}\hspace{0.35em}%
-  {\color{uctsky}\rule[0.2cm]{0.6pt}{2.1cm}}\hspace{0.35em}%
-  \raisebox{1.05cm}{\coverfont\fontsize{40}{40}\selectfont\color{uctsky}08}
-\end{minipage}
+    \vskip 1.6cm
+    \begin{Large}
+        \bfseries\auth\\
+    \end{Large}
+    \begin{normalsize}
+        \vskip 2mm
+        \studentnumber\\*
+        \uni\\*
+        \city\\*
+        \country\\*
+        \vskip 1cm
+    \end{normalsize}
+    \begin{Large}
+        {\bfseries \thesisyear}
+        \vskip 0.6cm
+    \end{Large}
+    \begin{normalsize}
+        \parbox{0.8\textwidth}{\centering{\itshape Key Words:} \key}
+    \end{normalsize}
 
-\vspace{0.8cm}
-{\color{rulegrey}\hrule height 0.6pt}
-\vspace{0.75cm}
-\begin{center}
-  {\addfontfeatures{LetterSpace=11}\fontsize{12.5}{16}\selectfont\color{uctblue}
-  Examining South African Long-Term Implied Equity Volatility\par}
-\end{center}
-\vspace{0.55cm}
-{\color{rulegrey}\hrule height 0.6pt}
+    \vskip 0.9cm
+    \includegraphics[height=4.6cm]{cover_chart.png}
+\end{titlepage}
 
-\vspace{0.8cm}
-\begin{center}
-  \includegraphics[width=5.6cm]{cover_chart}
-\end{center}
-\vfill
-\noindent\colorbox{uctpale}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
-\setstretch{1.15}\small\vspace{0.5em}
-\hspace*{0.8em}\textbf{Plagiarism Declaration}
-\begin{itemize}[label=\textbullet,leftmargin=3.2em,rightmargin=1.2em,itemsep=0.2em,topsep=0.5em]
-  \item I know that plagiarism is wrong. Plagiarism is to use another’s work and pretend that it is one’s own.
-  \item I have used the Harvard convention for citation and referencing.
-  \item Each significant contribution to, and quotation in, this research report from the work of other people has been attributed, and has been cited and referenced.
-  \item This research report is my own work.
-  \item I have not allowed, and will not allow, anyone to copy my work with the intention of passing it off as his or her own work.
+%=====================================================================
+%   FRONT MATTER
+%=====================================================================
+\frontmatter
+\pagestyle{plain}
+
+\chapter{Plagiarism Declaration}
+\label{ch:decl}
+\begin{itemize}[itemsep=0.4em]
+    \item I know that plagiarism is wrong. Plagiarism is to use another’s work and pretend that it is one’s own.
+    \item I have used the Harvard convention for citation and referencing.
+    \item Each significant contribution to, and quotation in, this research report from the work of other people has been attributed, and has been cited and referenced.
+    \item This research report is my own work.
+    \item I have not allowed, and will not allow, anyone to copy my work with the intention of passing it off as his or her own work.
 \end{itemize}
-\vspace{0.9em}
-\hspace*{0.8em}Signature \rule{6cm}{0.4pt}
-\vspace{0.9em}
-\end{minipage}}
-\endgroup
 
-% =================================================================================
-% Contents (the original's entries)
-% =================================================================================
-\clearpage
-{\bfseries Contents:\par}
-\vspace{0.3em}
-\begingroup\setstretch{1.15}
-\tocsec{sec1}{Section 1:Introduction}
-\tocsub{sec1.1}{1.1 Background}
-\tocsub{sec1.2}{1.2 Objectives}
-\tocsub{sec1.3}{1.3 Structure}
-\tocsub{sec1.4}{1.4 Scope and Limitations}
-\tocsub{sec1.5}{1.5 Acknowledgments}
+\vfill
+\signature{Signature}
+\vspace{2em}
 
-\tocsec{sec2}{Section 2: Long-term Volatility Estimation in the South African Market}
-\tocsub{sec2.1}{2.1 Historical Volatility}
-\tocsub{sec2.2}{2.2 Implied Volatility}
-\tocsub{sec2.3}{2.3 Issues Regarding the Use of Local Implied Volatility Data}
-
-\tocsec{sec3}{Section 3: Equity-linked Guarantees and the Importance of Volatility}
-\tocsub{sec3.1}{3.1 Equity-linked Guarantees and Investment Risk}
-\tocsub{sec3.2}{3.2 Valuation of Simple Embedded Guarantees with Replication}
-\tocsub{sec3.3}{3.3 A Simulation Approach to Valuing Embedded Guarantees:}
-\tocsub{sec3.4}{3.4 Potential Stochastic Long-term Equity Index Models:}
-\tocsub[1.5em]{sec3.4.1}{3.4.1 The Lognormal Model}
-\tocsub[1.5em]{sec3.4.2}{3.4.2 The Regime-Switching Lognormal (RSLN) Model}
-\tocsub[1.5em]{sec3.4.3}{3.4.3.Infinite Variance Models}
-\tocsub[1.5em]{sec3.4.4}{3.4.4 Calibration, Fat-Tails and Volatility}
-\tocsub{sec3.5}{3.5. Risk-free Scenario Generation and the Importance of the Volatility Estimate}
-\tocsub{sec3.6}{\parbox[t]{0.9\textwidth}{3.6 Relevant Professional Guidance for Minimum Guarantees Valuation and the Recommendations for Estimating Long-Term Volatility:}}
-
-\tocsec{sec4}{Section 4: Empirical Investigation of the JSE ALSI Top 40}
-\tocsub{sec4.1}{4.1 Investigating Normality}
-\tocsub{sec4.2}{4.2 Potential for an Implied Volatility Smile in the Local Market}
-\tocsub{sec4.3}{4.3. Autocorrelation of returns}
-\tocsub{sec4.4}{4.4 Volatility Clustering:}
-\tocsub{sec4.5}{4.5. Desirable Traits of a Long-term Equity Model:}
-
-\tocsec{sec5}{Section 5: Developing a Proxy for Long-term Implied Volatility}
-\tocsub{sec5.1}{5.1 Further Argument in Favor of Historical Volatility Proxy:}
-\tocsub{sec5.2}{\parbox[t]{0.9\textwidth}{5.2 Testing of the Forecasting performance of Historical Volatility using Figlewski’s (k,T) Model (1997)}}
-\tocsub{sec5.3}{5.3 Fidlewski’s (k,T) Model (1997) and the Local Market}
-\tocsub[1.5em]{sec5.3.1}{5.3.1 Data Constraints and Independence}
-\tocsub[1.5em]{sec5.3.2}{5.3.2 Methodology}
-\tocsub[1.5em]{sec5.3.3}{5.3.3 Results}
-\tocsub[3em]{sec5.3.3.1}{5.3.3.1: Assuming a Mean of Zero}
-\tocsub[3em]{sec5.3.3.2}{5.3.3.2. Estimating the Mean From the Sample}
-\tocsub[3em]{sec5.3.3.3}{5.3.3.3 Examining The Improved Fit when Mean is Zero}
-\tocsub[3em]{sec5.3.3.4}{5.3.3.4 Investigating the Predictive Capability of the Mean}
-\tocsub[1.5em]{sec5.3.4}{5.3.4 The Volatility Proxy}
-
-\tocsec{sec6}{Section 6 Conclusions and Recommendation}
-\tocsec{refs}{References}
-\tocsec{appA}{Appendix A: Stochastic Models}
-\tocsec{appB}{Appendix B: Empirical Investigation of the JSE ALSI Top 40}
-\endgroup
-
-% =================================================================================
-% Title and abstract
-% =================================================================================
-\clearpage
-{\large\bfseries\itshape Neelan Pather (PTHNEE001)\par}
-\vspace{0.4em}
-{\large\bfseries\itshape Quantitative Finance Project (BUS 4084H)\par}
-\vspace{2.2em}
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\centering\vspace{2.2em}%
-  {\large\bfseries\itshape Examining South African Long-Term Implied Equity Volatility}\par\vspace{2.2em}}}
-\vspace{2.2em}
-
-\textit{Key Words:} South African long-term implied equity volatility, Embedded Derivatives, PGN 110, JSE Top 40 idiosyncrasies, unconditional volatility
-
-{\color{rulegrey}\hrule height 0.6pt}
-\vspace{0.6em}
-\textit{Abstract:}
+\chapter{Abstract}
+\label{ch:abs}
+\begin{center}
+    \textbf{\Large \titl}\\
+    \vskip 0.2cm
+    \auth\\
+    \vskip 1cm
+\end{center}
 
 This project investigates the importance of the long-term implied equity volatility estimate in the valuation of embedded derivatives. It notes that the illiquidity in the long-end of the South African equity options market and inconsistencies experienced when extrapolating an estimate from the market’s short-end, imply that historical data may be useful to supplement the construction of a long-term implied equity volatility estimate. An analysis of historical data of the Johannesburg Securities Exchange All Share Top 40 Index revealed that an adequate model of volatility should have a projection interval with frequency no more regular than monthly and incorporate both leptokurtotic returns and volatility clustering. Furthermore, Fidlewski’s (\textit{k},T) model (1997) is applied to the dataset and is assessed as an estimate of long-term volatility. This deterministic, historical volatility model is argued to be useful as a proxy for long-term implied volatility. Finally it is noted that an ideal historical volatility estimate includes the longest possible sample, whilst assuming a mean of \textit{zero}, since the sample mean is a poor estimate of the true mean in small samples. This results in an annualized long-term volatility proxy of 22\%.
 
-{\color{rulegrey}\hrule height 0.6pt}
-
-% =================================================================================
-\clearpage
-\pagenumbering{arabic}\pagestyle{plain}
-\Section{sec1}{Section 1: Introduction:}
-
-\Sub{sec1.1}{1.1. Background:}
-Within the context of valuing equity-linked life insurance contracts, the long-term volatility parameter used for calibration can have a particularly influential role on the resulting valuation. In order for this valuation to be market consistent the South African Actuarial Society’s Professional Guidance Note 110 requires that the volatility parameter be consistent with the implied volatilities observed in the local options market. The South African options market, however, is illiquid in the long-end and, as such, this presents challenges in estimating this long-term implied volatility parameter. As such a pragmatic approach to estimating long-term implied volatility, incorporating information from both the equity and derivatives market, might be necessary
-
-\Sub{sec1.2}{1.2 Objectives:}
-This project examines the properties that an adequate model of South African equity volatility should attempt to capture and suggests a simple historical long-term implied volatility proxy, which is potentially useful in gauging a more sophisticated volatility estimate.
-
-\Sub{sec1.3}{1.3 Structure:}
-The project is structured as follows: Section 2 examines the estimation of volatility itself, noting how the class of data used for the estimate effects its potential use. It concludes by noting the illiquidity in the long-end of South African equity options market, arguing that an assessment of historical data may supplement more advanced techniques of estimating long-term implied volatility.
-
-Section 3 then describes the nature of contracts with an equity-linked guarantee, explaining the potentially onerous exposure they have for an insurance company. It then briefly describes potential models used for long-term equity movement, noting how the choice of model can alter the volatility calibration. In addition, the valuation techniques available to assess the aforementioned contracts are examined and the importance of the volatility calibration is stressed. The section ends by considering relevant professional guidance for calibrating volatility, which insists on the use of a market consistent volatility.
-
-The historic returns of the Johannesburg Stock Exchange All-Share Top 40 Index is then examined in Section 4, noting the quantitative characteristics an appropriate volatility model should attempt to capture. These include not forecasting more frequently than monthly, leptokurtic returns and volatility clustering
-
-Section 5 evaluates the out-of-sample forecast performance of Figlewski’s \kT{} model (1997) over varying values of \textit{k} and \textit{T,} which may be used as a proxy of long-term implied volatility. It concluded that \textit{all} estimates the out-of-sample forecast errors were improved by assuming a mean of zero, a particularly noteworthy result, given the statistical norm of estimating the mean sample mean in the volatility estimate, which results in an estimate of 22\%.
-
-Finally Section 6 concludes the project, giving recommendations for further expansion.
-
-\Sub{sec1.4}{1.4 Scope and Limitations:}
-Owing to the lack of long-term options contracts, and the inconsistencies regarding extrapolation of long-term implied volatility, this project has been limited primarily to investigating historical data. The long-term volatility proxy it attempts to develop is, however, not intended to be an adequate volatility calibration for a stochastic equity model. It is rather intended to be a rudimental estimate against which more complex calibration procedures may be gauged for possible adjustment.
-
-\Sub{sec1.5}{1.5 Acknowledgments:}
-The author would like to thank David Kirk for his guidance and assistance, along with Vanessa De Freitas for aiding in the supervision process.
-
-% =================================================================================
-\Section{sec2}{Section 2: Long-Term Volatility Estimation in the South African Market:}
-
-In a financial setting, volatility represents the spread of all likely outcomes from the returns of an asset such as equity. The class of data used to estimate volatility, however, affects the estimate’s informational content, which, in turn, affects its potential uses. In this section two key classes of volatility data are considered for the estimation of long-term volatility.
-
-\Sub{sec2.1}{2.1 Historical Volatility:}
-Volatility may be estimated at a given point \textit{t} by using \textit{N} historical samples and is represented statistically as a standard deviation, given by:
-\[
-  \hat{\sigma}_t = \left( \frac{\sum_{i=1}^{N} \left(R_i - \bar{R}\right)^2}{N-1} \right)^{\frac{1}{2}}
-\]
-Where:
-\begin{itemize}
-  \item $R_t = \ln\left(S_t \middle/ S_{t-1}\right)$ is the log return of the underlying asset
-  \item $\bar{R} = \dfrac{\sum_{i=1}^{N} R_i}{N}$ is the sample mean
-\end{itemize}
-
-The denominator is \textit{N-1} since information is used when calculating the sample mean $\bar{R}$. This allows for an unbiased estimate of the historical variance. However, it may not always be appropriate to calculate the sample mean. One may know the true mean value, or constrain this value to zero, as done in Section 4.2 when investigating Figlewski’s \textit{(k,T)} Model. In cases such as these information is \textit{not} lost when calculating the sample mean and the denominator of the above variance is \textit{N} rather than \textit{N-1}.
-
-Historical Volatility is, however, based on past realizations of returns and fails to capture current market expectations; implied volatility may thus be a useful alternative estimate.
-
-\Sub{sec2.2}{2.2 Implied Volatility:}
-Implied volatility is calculated by inverting an analytical pricing model, such as Black Scholes (1973), to solve for a volatility parameter that equates the market price and the model’s valuation. If one believes that the options market is efficient and that the model offers a adequate valuation of the option, then the implied volatility can be interpreted as the market’s expectation of the future volatility of the underlying asset for the remaining term of option contract.
-
-This project explores long-term volatility estimation for the purpose of valuing embedded derivatives, as outlined in Section 3. Since implied volatility incorporates market expectations into a market consistent valuation, the implied volatility seems appropriate in valuing unlisted instrument such as embedded derivatives.
-
-\Sub{sec2.3}{2.3 Issues Regarding the Use of Local Implied Volatility Data:}
-Within the South African Futures Exchange (SAFEX here on), options with maturities beyond a 3-year period are uncommon. Homes (2007) noted that even when longer-term contracts are available the implied volatility of these contracts is often inconsistent. Furthermore, Homes (2007) concluded that when using the short-end implied volatility term structure to extrapolate longer-term implied volatility no sensible estimate could be concluded.
-
-The lack of data in the South African market may improve with the introduction of listed Can-Do Options. These user-defined options contracts are much like FLEX contracts listed on the Chicago Board of Options Exchange. Can-Do Options may be up to five years in maturity and the potential additional information gained from these contracts may improve the ability to assess the implied volatility of longer-term volatility.
-
-Owing to the scarcity of local data, and the lack of a sensible extrapolation of local long-term implied volatility, models \textit{partially} based on historical data may be necessary. Investigation into the local equity idiosyncrasies a model such as this should capture is done in Section 4, whilst Section 5 discusses a long-term volatility proxy.
-
-% =================================================================================
-\Section{sec3}{Section 3: Equity-linked Guarantees and the Importance of Volatility:}
-
-\Sub{sec3.1}{3.1 Equity-linked Guarantees and Investment Risk:}
-Equity-linked life insurance contracts essentially offer policyholders potential equity upside participation whilst providing them with downside protection in the form of a predetermined guaranteed minimum benefit. Typically policyholders’ premiums are invested in an equity fund, index-linked fund or a combination of funds, and, at maturity, the accumulated fund value forms the benefit payment. In the event that the value of the equity investment is below the predetermined guarantee, policyholders are paid the guarantee amount and the insurer provides the shortfall amount. Contracts of this nature thus provide both investment and mortality protection to policyholders.
-
-Equity participation guarantees are a broad and popular product class, ranging from premium-linked monetary guarantees based on a contingent event, such as death or withdrawal, to income guarantees and options for contract renewal with predefined terms. Products such as these may have complex embedded investment guarantees, which introduce new challenges in the modeling and management of the insurer’s contingent liability they represent.
-
-The guarantees embedded within contracts such as these form substantial investment risk for an insurer, intensifying a company’s long-term equity exposure. Unlike insurance risk, which can be minimized through writing large numbers of well-chosen independent risks, there is limited potential for reducing investment risk through traditional methods and, despite diversification of a fund, the insurer is ultimately subject to systematic risk. In addition, the nature of the benefit guarantees are such that in the event of unfavorable equity returns below the guarantee level, the insurer must provide for the return shortfall for a large number of contracts with similar guarantee conditions. This is particularly onerous risk and as such it is essential that these contracts are evaluated appropriately.
-
-\Sub{sec3.2}{3.2 Valuation of Simple Embedded Guarantees with Replication:}
-A Guaranteed Minimum Maturity Benefit (GMMB here on) is one of the simplest forms of equity-linked guarantees. A product of this nature has a benefit equal to the equity fund value, if this value is above the guarantee level, or when the fund value is below the predefined level, the guarantee is paid. As such, the benefit, from the perspective of the insurance company, is economically equivalent to a written put option on the equity fund with strike equal to the minimum maturity guarantee.
-
-In practice this equity fund may track an index, providing implicit equity diversification. In an arbitrage-free environment, one may value the GMMB by equating its value to the market price of index puts of a similar term and strike. This is a simplistic example of a replication technique that may be used to value guarantees of this nature. In a more complex guarantees structure, however, the static replication used in the previous example may have to replace with a dynamic replication strategy and the replication portfolio may have to be rebalanced to match exposures.
-
-A replication approach to valuation, however, is only feasible if there are liquid options of a suitable maturity to match the exposures of the long-term guarantee. In developed markets, such the Chicago Board of Exchanges, long-term contracts, such as FLEX contracts, which can have a customized maturity of up to 10 years, may warrant a replication valuation strategy. However in less liquid markets such SAFEX, contracts of this length are unavailable and replication is inappropriate. Issues regarding the liquidity of the local market are explored in greater depth in Section 2.3. If a replication strategy exists one may often be able to find an analytical (closed-form) valuation model such as the Black Scholes model (1973).
-
-\Sub{sec3.3}{3.3 A Simulation Approach to Valuing Embedded Guarantees:}
-Owing to the potential complexity of minimum guarantee contracts it is not uncommon that an analytical assessment of the valuation is unavailable. Thus \textit{“the valuation of the guarantee requires one to revert to the principles that underlie option-pricing methods”} (Finklestein et al., 2003, p.8). Furthermore, when one assumes stochastic volatility the assumptions needed for the construction of a replication portfolio are no longer valid and an analytical solution may not be available, even in simpler payoff structures.
-
-The absence of an analytical solution requires one to stochastically model the behavior of significant economic variables, simulating a large number of scenarios in order to empirically evaluate the potential outcomes for the guarantee contracts. The resultant empirical distribution is then used to calculate a discounted expected value of the outcome, which may be considered to be the value of the guarantee.
-
-The stochastic model used for simulation, or Economic Scenario Generator (ESG here on), produces potential outcomes for the economic variables that drive the valuation output. Since the resulting economic scenarios drive the guarantee values determined \textit{“[i]f the economic scenarios have unrealistic economic behavior one will obtain results that tend to be at least as unrealistic”}(Craighead, 1998, p3).
-
-\Sub{sec3.4}{3.4 Potential Stochastic Long-term Equity Index Models:}
-The stochastic model chosen for the long-term equity returns will determine how the risks inherent in these contacts are quantified. This will determine how the insurance company reserves for its policies and how these policies are reflected on the company’s balance sheet. It thus seems essential that an appropriate, representative model is chosen.
-
-\SubSub{sec3.4.1}{3.4.1 The Lognormal Model:}
-A discrete version of the Geometric Brownian Motion, defined below, is often used to model equity, owing to its simplicity and mathematical tractability. The model assumes the accumulation factor of share prices between year \textit{r} and year \textit{t} follows a lognormal distribution.
-\[
-  \log\frac{S_t}{S_r} \sim N\!\left(\mu(t-r),\,\sigma^2(t-r)\right)
-\]
-Where:
-\begin{itemize}
-  \item $S_k$ is the spot price of the modeled asset at time k in year
-  \item $\log\dfrac{S_t}{S_r}$ is the continuously compounded return over a period of \textit{t-r} years
-  \item $\mu$ is the mean equity continuously compounded return per annum
-  \item $\sigma$ is the annualized standard deviation of the continuously compounded return
-\end{itemize}
-
-An inherent assumption of the model is based on is the independence of non-overlapping increments. The assumption of independence, however, may not adequately capture the returns process, and empirical evidence of intertemporal correlation is given in Section 4.3. Furthermore, the assumption of constant volatility, coupled with the models inability to capture the leptokurtotic nature of empirical returns, further invalidate it as an adequate long-term equity model.
-
-\SubSub{sec3.4.2}{3.4.2 The Regime-Switching Lognormal (RSLN) Model:}
-Harding (2001) argued that a Markov RSLN model overcomes the shortcomings of the lognormal model, whilst maintaining mathematical tractability. Stochastic volatility is introduced by assuming that the mean and variance parameters of the standard lognormal vary and are state dependant at any given time. A Markov Process defines the change of the parameter states and, as such, the current state is only dependent on the previous state and not prior history.
-
-The model is defined as follows:
-\[
-  \log\frac{S_{t+1}}{S_t}\,\bigg|\,\rho_t \sim N\!\left(\mu_{\rho_t},\,\sigma^2_{\rho_t}\right)
-\]
-Where:
-\begin{itemize}
-  \item $\rho_t$=1,2,\ldots K is the Markov process which represent the regime at time \textit{t}
-\end{itemize}
-
-Hardy (2001) concluded, using the Akaike Information Criterion and Schwartz Bayes Criterion , that when models are calibrated using Maximum Likelihood Estimates (MLE here on), the RSLN model provided a better fit than the lognormal to the long-term equity index returns for both the Standard and Poor’s 500 Index (S\&P500 here on) and the TSE 300, the broad-based index of the Toronto Stock Exchange. Furthermore, she maintained that for a parsimonious model a two-state seemed most appropriate
-
-Using the Regime Switching Equity Model Workbook (Hardy and Hardy 2004) the lognormal models and RSLN are used to model the ALSI Top 40 and the relative fit of either model is compared.
-
-\begin{table}[H]\TabCap{Table 3.4.2\\Comparing MLE Calibrated Model Fit of the Lognormal and RSLN}\tabsetup
-\begin{tabular}{l>{\centering\arraybackslash}p{4cm}>{\centering\arraybackslash}p{4cm}}
-\toprule
- & \textbf{Akaike Information Criterion} & \textbf{Schwartz Bayes Criterion} \\
-\midrule
-\textbf{Lognormal Model} & 211.16 & 208.09 \\
-\textbf{RSLN-2 Model} & 206.74 & 197.55 \\
-\midrule
-\textbf{Preferred} & Lognormal Model & Lognormal Model \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The above table seems to indicate that despite the RSLN models ability to provide improved fit in the S\&P 500 and TSE 300, it fails to capture the local market better than the lognormal model, which may be a more appropriate long-term equity index model. Details of the MLE model parameters are giving in Appendix A.
-
-\SubSub{sec3.4.3}{3.4.3.Infinite Variance Models:}
-Mandelbrot (1982) suggested that since indices have continuously changing market volatility, an infinite variance model such as Fractional Brownian Motion or Stable Levy Process be appropriate. Craighead (1998), however, describes how his use of a Fractional Brownian Motion in the 1994 assessment of Nationwide Life Insurance Company’s Minimum Death Benefit Guarantees lead to an implied required reserve almost five times higher than the reserve suggested by the lognormal model. Results such as these may be difficult to justify to management in practice and the example illustrates how untraditional statistical models may be lead to results that seem strange, when compared to archetypal models.
-
-\SubSub{sec3.4.4}{3.4.4 Calibration, Fat-Tails and Volatility}
-A chosen model may be calibrated using techniques such as Maximum Likelihood Estimate procedures, minimizing the Mean Square Error, or Bayesian methods. However, despite calibration, lognormal-based models of equity indexes tend to poorly capture the observed leptokurtosis of empirical distribution, a matter explored in Section 4.1.
-
-Hardy (2003), however, noted how ad hoc adjustments of the volatility parameter may improve the tail fit, making these models more suitable for the purposes of valuing investment guarantees, an area where tail-risk is particularly significant. By adjusting the volatility such that the discrepancy between a model’s lower-quantiles and empirical lower-quantiles is reduced, an improvement in the fit of the tail may be observed. The mean, however, is often unchanged, in an attempt to maintain fit in the central area of the distribution.
-
-Using this rationale, the Canadian Instituted of Actuaries dictates that long-term equity index models fit within recommend benchmark quantiles. By adjusting the volatility parameter, the spread of the model is altered in manner that makes in more suited to empirical data. In Section 5 a potential proxy for the long-term volatility parameter is developed, which may act as a \textit{crude} benchmark for an appropriate volatility calibration and potentially warrant an ad hoc adjustment to volatility.
-
-\Sub{sec3.5}{3.5. Risk-free Scenario Generation and the Importance of the Volatility Estimate:}
-Economic Scenario Generators may be used for both prediction and valuation; however, in a valuation setting the scenarios are generally generated with respect to a risk-free environment. In this context economic variables are modeled as if they existed in a hypothetical risk-free world, where investors are not compensated for assuming excess risk. In this hypothetical world all assets have a return equal to the risk-free rate.
-
-The hypothetical risk-free valuation contrasts the realistic State Price Deflator method of scenario generation, however despite their differences both methods can be calibrated to yield the same valuation.
-
-In a risk-free world all assets return the risk-free rate and thus it would seem that the primary determinant of potential equity scenarios generated by a chosen model is the volatility parameter. In addition, since this risk-free valuation can be equivalent to the State Price Deflator valuation, it would seem that the volatility parameter might be just as influential in the latter valuation method.
-
-To allow for realistic model behavior the parameters of a model are selected, or calibrated, in a market-consistent manner, such that the behavior of the model is consistent with that currently observed in market. These market-consistent stochastic techniques produce prices for the embedded investment derivatives that are directly verifiable from the market, allowing for improved objectivity. As such, it seems reasonable to assume that the prices derived are consistent with the prices that would prevail if a liquid market for embedded derivatives existed.
-
-The valuation deduced is thus particularly sensitive to this market-consistent calibration and variation of the volatility parameter can have lead to markedly different results. This has important financial implications, drastically affecting the book value of the insurer.
-
-It may thus be argued, due to the influence of the volatility of on the equity returns process and the resultant valuation techniques, that the valuation of equity-linked guarantees is particularly sensitive to the value of the market-consistent long-term volatility.
-
-Owing to the importance of the calibration of this parameter, it would seem that professional guidance may be necessary to ensure consistent valuation and pricing in the insurance environment. This guidance is discussed in the section that follows.
-
-\Sub{sec3.6}{3.6 Relevant Professional Guidance for Minimum Guarantees Valuation and the Recommendations for Estimating Long-Term Volatility:}
-In the following section the Professional Guidelines of the South African Actuarial Society are discussed regarding both the valuation of embedded guarantees and the estimation of the long-term volatility used in model calibration.
-
-Prior to 2003 there was absence of explicit actuarial guidance specifying the recommended treatment of minimum guarantees in South Africa. The Investment Guarantees Subcommittee of the Life Assurance Committee (2008) argue, however, that before this period the high level of inflation experienced in South Africa, relative to contractual investment guarantees, implied that such contracts were not deemed particularly onerous; however, with the change in the long-term expectations of local inflation such contracts can no longer be considered as immaterial.
-
-The need for actuarial professional guidance for the treatment of embedded investment options prompted the formulation of Profession Guidance Note 110 (PGN 110) by the Maturities Guarantees Subcommittee of the Life Assurance Committee of the Actuarial Society of South Africa in 2003. Since its introduction, however, it has been updated twice, with the latest amendment coming into practice from 31 December 2008.
-
-At the time of printing professional recommendations for embedded derivatives of this nature where as defined by the note’s first update: PGN 110.2. This advised the use of market-consistent stochastic models to quantify reserves required, moving away from the real-world stochastic model recommended by the initial note.
-
-Owing to the long-term nature of insurance contracts, however, it is common that tradable instruments of an appropriate term needed for market-consistent calibration are often unavailable. Model calibration guidance states in the absence of appropriate traded instruments needed to gauge the suitability of parameter values, the actuary is required to use professional judgment, applying alternative methods to derive a probable, market-related estimation.
-
-The above caveat is of particular importance when one considers a model’s long-term equity volatility input, a fundamental input needed in the valuation of these embedded investment derivatives. Professional guidance suggests that the actuary is required to assess the local market in order to gauge what suitable traits may be needed in the market consistent calibration.
-
-% =================================================================================
-\Section{sec4}{Section 4: Empirical Investigation of the JSE ALSI Top 40:}
-
-Craighead (1998) suggested that an effective ESG should have a logical structure that is consistent with the historic macro-economic behavior over a long time period. In addition PG 110 recommends the use of market-consistent stochastic techniques for the valuation of embedded derivatives.
-
-Section 3.6 outlined the intimate relationship between the long-term volatility estimate and the valuation of an embedded guarantee. This section examines the empirical characteristics of the Johannesburg Stock Exchange All-Share Top 40 Index (ALSI Top 40 here on) in an attempt to assess the stylized traits an effective volatility model of the ALSI Top 40 should attempt to capture. The index was chosen as it often used as the underlying asset for equity derivatives in the South African Futures Exchange.
-
-\Sub{sec4.1}{4.1 Investigating Normality:}
-\Fig{Figure 4.1.1:}{}{fig4_1_1}{0.92\textwidth}
-
-The above graph depicts the fluctuations of the daily log returns on the JSE ALSI Top 40 over the 13-year period of 3 July 1995 to 2 July 2008. The start of this period represents the date the index was based and whilst the sample period is relatively short, when compared to the maturity of most investment guarantees, one may still deduce certain stylized facts from it.
-
-The volatility of this index is simply the fluctuation observed in the above figure. The extent of this fluctuation however is not constant over times and is \textit{“lumpier”} than predicted by the normal distribution, given below. This phenomenon of non-constant volatility is known as heteroskadicity. The \textit{“lumpier”} appearance of fluctuation or volatility clustering, however, is the result of volatility persistence and is tested for by examining the correlation between absolute returns and square returns, as done in Section 4.4.
-
-The figure below shows the fluctuation of a random normal variable with the same mean and variance as the above sample, as depicted in the Figure 4.1.1 It would seem that the above time series has more extreme swings than is predicted by the normal distribution.
-
-\Fig{Figure 4.1.2:}{}{fig4_1_2}{0.92\textwidth}
-
-This phenomenon is well documented and the empirical distributions of stock returns often have fatter tails than what is proposed by the normal distribution. This may be seen more clearly in the Figure 4.1.3 below.
-
-\Fig{Figure 4.1.3:}{}{fig4_1_3}{0.72\textwidth}
-
-As such, the daily log return’s Pearson’s measure of kurtosis of 10.47991, well in excess of 3, the kurtosis of a normal distribution, is not surprising. Within the context of equity-linked guarantees this is particularly important as high levels of downside tail-risk imply that there is a high probability that guaranteed minimums may not be met by the fund. Results are similar for the monthly log return of the JSE ALSI Top 40, which exhibits similar leptokurtosis of 8.0417021. Similar figures are given for the monthly return in Appendix B, Figure 1.1 to 1.3.
-
-Furthermore, the Normal Quantile-Quantile Plot below, assesses normality by plotting observed values against the values simulated from a normal distribution. A normally distributed variable will cause the formation of a straight line. The curved ends of the plot below further warrants suspicion of departure from normality. Once again, using the monthly log return of the JSE ALSI Top 40 yields similar results and a similar figure is available in Appendix B, Figure 1.4.
-
-\Fig{Figure 4.1.4:}{}{fig4_1_4}{0.92\textwidth}
-
-The above plots, seem to indicate that the daily log returns may not normal. However, it is necessary to conduct statistical tests to confirm this.
-
-\begin{table}[H]\TabCap{Table 4.1.1 Resulting Test Statistic Values and P-values for Normality Test on Daily Data:}\tabsetup
-\begin{tabular}{lrr}
-\toprule
-\textbf{Normality Test} & \textbf{Test Statistic Value} & \textbf{P-value} \\
-\midrule
-Anderson-Darling & 23.1481 & \sig{< 2.2e-16} \\
-Shapiro-Wilk & 0.9447 & \sig{< 2.2e-16} \\
-Kolmogorov-Smirnov & 0.052 & \sig{< 2.2e-16} \\
-Pearson chi-square & 197.0343 & \sig{< 2.2e-16} \\
-Shapiro-Francia & 0.9433 & \sig{< 2.2e-16} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The above tests, which assess the null hypothesis of normality against the alternative of non-normality, seem to conclusively indicate that the null hypothesis may be rejected at the 5\% level
-
-\begin{table}[H]\TabCap{Table 4.1.2 Resulting Test Statistic Values and P-values for Normality Test on Monthly Data:}\tabsetup
-\begin{tabular}{lrr}
-\toprule
-\textbf{Normality Test} & \textbf{Test Statistic Value} & \textbf{P-value} \\
-\midrule
-Anderson-Darling & 0.806 & \sig{0.03622} \\
-Shapiro-Wilk & 0.9387 & \sig{2.455e-06} \\
-Kolmogorov-Smirnov & 0.0614 & 0.1545 \\
-Pearson chi-square & 26.3038 & \sig{0.01547} \\
-Shapiro-Francia & 0.9326 & \sig{3.896e-06} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Once again the vast majority of tests, with the exception of the Kolmogorov-Smirnov Test seem to indicate that the null hypothesis may be rejected at the 5\% level.
-
-Furthermore, the Anscombe-Glynn Kurtosis Test, which tests the null-hypothesis of normal kurtosis against the alternative hypothesis of leptokurtosis, is rejected at a 1\% level for both daily and monthly log returns. Results are summarized in the table below.
-
-\begin{table}[H]\TabCap{Table 4.1.3 Resulting Test Statistic Values and P-values for the Anscombe-Glynn Test for Leptokurtosis:}\tabsetup
-\begin{tabular}{lrr}
-\toprule
- & \textbf{Test Statistic Value} & \textbf{P-value} \\
-\midrule
-Daily & 20.0794 & \sig{< 2.2e-16} \\
-Monthly & 5.0493 & \sig{2.217e-07} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-It thus seems that a lognormal stochastic model may be inappropriate in capturing the return signature of the JSE ALSI Top 40, however despite this the model forms the basis of the majority of option pricing models. As such even if one veers away from the traditional model, in favor a model which potentially better fit, such as a Markov regime-switch lognormal model, outlined in Section 3.4.2, the aggregate market may still value an option based on this model. This may result in market related anomalies, such as the volatility skew, which may need to be incorporated into the market-consistent valuation. This is notion is expanded on it Section 4.2.
-
-A summary of key distribution characteristics of the daily and monthly log return time series is given below.
-
-\begin{table}[H]\TabCap{Table 4.1.4 Summary of the Daily and Monthly Log Returns Time Series:}\tabsetup
-\begin{tabular}{lrr}
-\toprule
- & \textbf{Daily} & \textbf{Monthly} \\
-\midrule
-Mean & 0.000523906 & 0.01075136 \\
-Standard Deviation & 0.01340450 & 0.06298506 \\
-Skewness & -0.5732026 & -1.139477 \\
-Kurtosis & 10.47991 & -1.139477 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\Sub{sec4.2}{4.2 Potential for an Implied Volatility Smile in the Local Market}
-The existence of a volatility smile or skew has been well documented in several markets. Prior to the October 1987 market crash the implied volatility was relatively flat, when plotted against strike , an assumption of the Black Scholes model (1973). However, after the crash the observed implied volatilities began to increase for options that we deeply in-the-money or deeply out-of-the-money.
-
-A particularly relevant explanation of this may be that after the October 1987 crash, the inability of lognormal to adequately capture large price moments became abundantly clear. Market participants thus began adjusting their valuations and a premium was given to the implied volatility for specific degrees of “moneyness” to reflect the higher probability of the option entering and leaving an in-the-money state. This made implied volatility consistent with the market’s experience rather than an analytical pricing model underpinned by the assumption of constant volatility.
-
-In a market that has statistically significant leptokurtosis, such as the South African Equity market, the implied volatility estimate may need to be adjusted for smile effects. However, Alexander (2003) noted that long-term smile effects are the result of economic uncertainty, and that in the short-term smile effects resulting from leptokurtosis decrease rapidly with time.
-
-\Sub{sec4.3}{4.3. Autocorrelation of returns:}
-An assumption of the lognormal model is that non-overlapping intertemporal returns are independent. It thus seems necessary that the sampling frequency be altered to reduce potential serial correlation in the observations in the construction of an adequate model of volatility. In addition high levels of serial correlation may result in an exaggeration of volatility since extreme returns will persist and thus have a greater impact on the volatility estimate.
-
-To assess serial correlation, the autocorrelation and partial autocorrelation are examined. The partial autocorrelation is essentially the correlation between two observations at a given lag, once the impact of earlier lagged observations been removed. It may thus give a clearer indication of the true, undistorted co-movement between two lagged observations from the same time series. These are given in Appendix B for daily and monthly log-returns in Figure 1.5 and 1.6 respectively.
-
-\Fig{Figure 4.3.1:}{}{fig4_3_1}{0.92\textwidth}
-
-The above figures show the autocorrelation functions and partial autocorrelation functions (ACF and PACF respectively here on) of the daily log return on the JSE ALSI Top 40 at varied lag. The dotted blue line represents a cut-off value and potentially significant correlation is indicated by the ACF value extending beyond this line. Figure 3.2.1 seems to suggest a high level of serial correlation for the daily data, with data points up 4 days later showing levels of potentially significant correlation.
-
-\Fig{Figure 4.3.2:}{}{fig4_3_2}{0.92\textwidth}
-
-Figure 4.3.2 (above), however, shows no initial successive potentially significant serial correlation in the monthly log returns. The significance of these serial correlations, however, is tested using the Portmanteau Test, which tests the null hypothesis that the autocorrelations are all zero up to a specified maximum lag.
-
-\begin{table}[H]\TabCap{Table 4.3.1 Summary Portmanteau Tests on Log Returns:}\tabsetup
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{\textbf{Daily}} & \multicolumn{2}{c}{\textbf{Monthly}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Maximum Lag} & Test Statistic & P Value & Test Statistic & P Value \\
-\midrule
-5 & 29.96751 & \sig{0.000015} & 10.20123 & 0.069736 \\
-10 & 32.74484 & \sig{0.000301} & 16.57552 & 0.084313 \\
-15 & 39.635 & \sig{0.000515} & 17.73158 & 0.277072 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The above test show that the null hypothesis of zero serial correlation at the given lags may only be rejected at a 5\% level for \textit{daily} sampling. This seems to imply that the use of daily returns data may be inappropriate when modeling long-term returns, and that a monthly sampling frequency may be preferable. A 2008 survey by Price Waterhouse Coopers on PGN 110 related Calibration seems to confirm this notion, noting that insurers tend to use at least a monthly sampling frequency when calibrating their Economic Scenario Generators.
-
-\Sub{sec4.4}{4.4 Volatility Clustering:}
-The “lumpiness” of Figure 4.1.1 seemed to indicate potential volatility clustering, a phenomenon that occurs when periods of turbulence or quiescence are grouped together.
-
-Lux and Marchesi (2000, p 677) noted that the property of volatility clustering \textit{“ can be identified with what is now known as ARCH effects: non-homogeneity of volatility together with highly significant autocorrelation in all measures of volatility despite insignificant autocorrelation in raw returns”.} Since both the absolute and square return may be considered as proxies for the level of volatility it seems that one may test for volatility clustering by examining the autocorrelation of these measures as done below.
-
-\Fig{Figure 4.4.1:}{}{fig4_4_1}{0.92\textwidth}
-
-\Fig{Figure 4.4.2:}{}{fig4_4_2}{0.92\textwidth}
-
-Figure 4.4.1 seems to indicate high levels of potential significant correlation of the square log daily return, with many individual sample ACF’s beyond the cut-off value. This contrasts Figure 4.4.2, where far fewer individual sample ACF’s are beyond the cut-off value. Corresponding PACF may be found in Appendix B Figure 1.7 and 1.8.
-
-These potentially significant correlations are tested with the Portmanteau test, given in Table 4.4.1 below, which confirms significant concurrent autocorrelation in square daily log returns for up to 15 lags at a 1\% level. In addition the notion of successive autocorrelations equal to zero is not rejected for the square monthly log returns.
-
-\begin{table}[H]\TabCap{Table 4.4.1 Summary Portmanteau Tests on Square Log Returns:}\tabsetup
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{\textbf{Daily}} & \multicolumn{2}{c}{\textbf{Monthly}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Maximum Lag} & Test Statistic & P Value & Test Statistic & P Value \\
-\midrule
-5 & 704.9503 & \sig{0.000000} & 7.69799 & 0.173690 \\
-10 & 774.129 & \sig{0.000000} & 14.07715 & 0.169508 \\
-15 & 825.2731 & \sig{0.000000} & 15.79241 & 0.396009 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-To support the above tests a similar analysis is done for absolute daily and monthly log returns and is presented in Appendix B, Figure 1.9-1.12 and Table 1.1. The correlation analysis on the absolute daily and monthly log returns confirm finding that volatility clustering is significant in absolute daily log returns, however, the they seem to indicate potential clustering in the absolute monthly log returns. Further investigation may thus be necessary to confirm whether such clustering is present in the monthly log returns.
-
-It seems there is significant volatility clustering in daily returns, whilst monthly returns \textit{may} not exhibit clustering. This could further warrant the use of monthly sampling as described in Section 4.3. It seems that despite monthly sample an effective volatility model may need to capture the effects of volatility persistence.
-
-\Sub{sec4.5}{4.5. Desirable Traits of a Long-term Equity Model:}
-The above empirical investigation seem suggest that an effective Stochastic Model of the long term ALSI Top 40 may need to capture leptokurtosis, with projection interval that is not more frequent than monthly. In addition, the volatility parameter may need to be time dependant to capture potential heteroskadicity and volatility persistence in its behavior.
-
-This project, however, does not attempt to develop such a model for long-term equity or volatility, rather assessing desirable traits of such a models. In the section that follows a proxy for the long-term implied volatility proxy is developed, which may act as a benchmark against more complex models of long-term implied volatility.
-
-% =================================================================================
-\Section{sec5}{Section 5: Developing a Proxy for Long-term Implied Volatility:}
-
-\Sub{sec5.1}{5.1 Further Argument in Favor of Historical Volatility Proxy:}
-In a standard lognormal model, as outlined in Section 3.4.1, the mean and volatility parameters are assumed to be constant throughout time and, despite its shortcomings, the model is commonly used for asset returns.
-
-When using an analytical model, such as the Black Scholes (1973) model, for any option valuation, it is assumed that parameters are constant and known for \textit{the remainder of the options life,} allowing for the construction of a theoretical dynamic self-financing replication strategy.
-
-If a constant volatility may be assumed, unconditional volatility, estimated from historical data, would be the volatility of the underlying asset over the option’s remaining life. There is, however, significant evidence supporting the fact that volatility is time-varying and this is supported by the empirical investigation in Section 4.
-
-Figlewski (1997, p16) questioned the merit of time-varying models, arguing that a constant unconditional volatility, although over simplified, may produce better longer-term volatility estimates than the more sophisticated, but fragile estimates. He concluded, on a Root Mean Square Error basis, that for periods of up to five years, an unconditional historic estimate provided a superior forecast of future S\&P 500 volatility when compared to models from the Autoregressive Conditional Heteroskadic (ARCH here on) family models and implied volatility.
-
-Fidlewski’s argument, however, is countered by the view of actuaries such as Hardy (2003, p22) who argued that the world is changing so rapidly that historical data provides little predictive capability.
-
-The robust nature of the historical estimate, in the absence of an adequate long-term implied volatility could arguably be used as benchmark, against which more sophisticated volatility calibrations may be gauged. It may thus be necessary to examine the forecasting performance of a model of a historical volatility model as done in Section 5.2.
-
-\Sub{sec5.2}{5.2 Testing of the Forecasting performance of Historical Volatility using Figlewski’s (k,T) Model (1997):}
-When historical volatility estimates are used it may be shown that the length of the historical sample and the frequency of the sample, affect the forecast performance. Fidlewski (1997) explored this in great depth attempting to empirically determine an optimal historical sample length for each forecast horizon examined.
-
-In the study, the historical volatility estimate, forecasted at month \textit{t}, based on \textit{k} years of past price data, and used to forecast the volatility over the next \textit{T} year period was dubbed the (\textit{k,T}) model. Given by:
-\[
-  \hat{\sigma}_t = \left( \frac{\sum_{s=1}^{k} \left(R_{t+1-s} - \bar{R}\right)^2}{k-1} \right)^{\frac{1}{2}}
-\]
-Where:
-\begin{itemize}
-  \item $R_t$ is the monthly log return between month t-1 and month t
-  \item $\bar{R}$ is the mean monthly log return over the \textit{k} year sample period
-\end{itemize}
-
-Using forecasting performance based on Root Mean Squared Error (RMSE here on), it was found that as \textit{k,} the length of the historical sample, increased, the RMSE of the forecasts improved.
-
-Fidlewski also concluded that assuming a mean of zero, rather than estimating it from the \textit{k} year sample lead to an improved RMSE. The result implies that a superior estimate of historical volatility is constructed by the average of the square returns, contradicting traditional statistical methodology of estimating the mean from the sample. This matter is explored in Section 5.3.3.1.
-
-\Sub{sec5.3}{5.3 Fidlewski’s (k,T) Model (1997) and the Local Market:}
-In this section Figlewski’s (k,T) (1997) model is applied to monthly JSE ALSI Top 40 data, which is argued to be a more appropriate sample frequency in Section 4.3. It is shown that the optimal unconditional historical volatility proxy is calculated by assuming a mean of zero, and by using the longest possible length of historical data.
-
-Owing to the limited amount of JSE Top 40 data, starting at 1 July 1995, the maximum levels of \textit{k} and \textit{T} are limited to 4 years to allow for out-of-sample testing of the forecast.
-
-\SubSub{sec5.3.1}{5.3.1 Data Constraints and Independence:}
-The ALSI Top 40 was introduced on 30 June 1995. With only 13 years of index data, longer-term, independent returns samples are limited for constructing a set of forecasts errors. Each estimate uses \textit{k} years of data and tests out-of-sample performance using observations in the following \textit{T} years.
-
-A bootlegging-type procedure is introduced to create new pseudo samples. This involved a rolling sampling window of \textit{k} years forward, disregarding one monthly return observation that was previously at the beginning of the window and introducing a new observation at the end of the sample.
-
-The procedure may lead to significant autocorrelation, since two consecutive pseudo-samples differ only by one observation. No attempt has been made to compensate for this, however, Fidlewski (1998, p 26) justified the approach by arguing that the lack of independence does not alter the RMSE and that \textit{“[o]ne way to think about this procedure is that we are looking at the forecasting performance that would have been experienced by a financial institution making markets in derivatives in every month over the entire sample period and consistently using the (k, T) approach to estimate future volatility.”} . This autocorrelation implies that the Standard Error of the RMSE would be biased and thus it is not estimated.
-
-\SubSub{sec5.3.2}{5.3.2 Methodology:}
-To allow for comparability, the number forecast points \textit{t}, and thus the number of deviations in the RMSE must be equal for all values of \textit{k} and \textit{T}. If t\textsubscript{beginning} and t\textsubscript{end} are the first and last dates in the data set, and t\textsubscript{1st} and t\textsubscript{last} are the first and last date at which a prediction is made then:
-\begin{itemize}
-  \item \textit{t\textsubscript{1st}=t\textsubscript{beginning} + 47}
-  \item \textit{t\textsubscript{last}=t\textsubscript{end} – 48}
-\end{itemize}
-
-At each forecast point \textit{t} two sets of historical volatilities are estimated for values of \textit{k} of 1 to 4 years. One set estimates assumes a means of zero. , whilst the other estimates the mean from the past \textit{k} years of data. Each estimate is used to forecast the realized volatility for the following 1 to 4 years and the Mean Square Error is calculated.
-
-\SubSub{sec5.3.3}{5.3.3 Results:}
-The results using both means of zero and means estimated from the sample are similar, with both indicating that a longer sample period may be preferable.
-
-\SubSub{sec5.3.3.1}{5.3.3.1: Assuming a Mean of Zero:}
-\begin{table}[H]\TabCap{Table 5.3.3.1.1 RMSE of (k,T) Model When the Mean is Assumed to be Zero}\tabsetup
-\begin{tabular}{lRRRR}
-\toprule
- & \multicolumn{4}{c}{\textbf{Forecast Horizon (Years)}} \\
-\cmidrule(lr){2-5}
-\textbf{Years in Sample} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\
-\midrule
-\textbf{1} & 0.021439825 & 0.01824873 & 0.018657197 & 0.019109433 \\
-\textbf{2} & \sig{0.02473254} & \sig{0.021132568} & \sig{0.021387689} & \sig{0.022967746} \\
-\textbf{3} & 0.020295498 & 0.01774956 & 0.019557012 & 0.022166067 \\
-\textbf{4} & 0.018380376 & 0.016619743 & 0.019378903 & 0.021641488 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\Fig{Figure 5.3.3.1.1:}{Plot of RMSE of (k,T) Model When the Mean is Assumed to be Zero}{fig5_3_3_1_1}{0.85\textwidth}
-
-For a mean assumed to be zero, for every forecast horizon, the RMSE generally improved as more historic data was sampled. The slight rise in the RMSE when using two years of data and the non-linear decrease in RMSE, contrasts the smooth RMSE decrease in Figure 5.3.3.2.1 below. It seems to indicate that the performance trend when assuming a mean of zero is less consistent then the trend where the mean is estimated from the sample.
-
-\SubSub{sec5.3.3.2}{5.3.3.2. Estimating the Mean From the Sample:}
-\begin{table}[H]\TabCap{\upshape Table 5.3.3.2.1: \itshape RMSE of (k,T) Model When Mean is Calculated from the Sample:}\tabsetup
-\begin{tabular}{lRRRR}
-\toprule
- & \multicolumn{4}{c}{\textbf{Forecast Horizon (Years)}} \\
-\cmidrule(lr){2-5}
-\textbf{Years in Sample} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\
-\midrule
-\textbf{1} & 0.056115249 & 0.055266722 & 0.05268506 & 0.050001318 \\
-\textbf{2} & 0.053242369 & 0.051884863 & 0.049158036 & 0.046447624 \\
-\textbf{3} & 0.050570069 & 0.049493551 & 0.046890439 & 0.044310479 \\
-\textbf{4} & 0.049112772 & 0.048092945 & 0.045656337 & 0.042991563 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\Fig{Figure 5.3.3.2.1}{Plot of RMSE of (k,T) Model When Mean is Calculated from the Sample}{fig5_3_3_2_1}{0.85\textwidth}
-
-The results when the mean is estimated show similar traits as above, namely an improvement of out of sample RMSE as the historical sample lengthened beyond the forecast horizon of one year.
-
-\SubSub{sec5.3.3.3}{5.3.3.3 Examining The Improved Fit when Mean is Zero:}
-In \textit{all} cases it was found that estimating the mean, rather than assuming it as zero, leads to a greater RMSE. A summary of the excess RMSE in volatility estimates with a sample mean, over RMSE of volatility estimates without a sample mean is given below.
-
-\begin{table}[H]\TabCap{Table 5.3.3.3.1 Excess RMSE Observed in Volatility Estimates with a non-zero Sample Mean:}\tabsetup
-\begin{tabular}{lRRRR}
-\toprule
- & \multicolumn{4}{c}{\textbf{Forecast Horizon (Years)}} \\
-\cmidrule(lr){2-5}
-\textbf{Years in Sample} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\
-\midrule
-\textbf{1} & 0.034675425 & 0.037017992 & 0.034027863 & 0.030891886 \\
-\textbf{2} & 0.02850983 & 0.030752295 & 0.027770347 & 0.023479878 \\
-\textbf{3} & 0.030274571 & 0.031743991 & 0.027333427 & 0.022144412 \\
-\textbf{4} & 0.030732396 & 0.031473202 & 0.026277434 & 0.021350075 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\Fig{Figure 5.3.3.3.1:}{Plot of Excess RMSE Observed in Volatility Estimates with a Non-zero Sample Mean over Volatility Estimates with a Mean Assumed to be Zero:}{fig5_3_3_3_1}{0.85\textwidth}
-
-It seems, \textit{on average}, that the volatility forecast that assumes a mean of zero predicts out-of-sample realized volatility better than volatility estimates with a sample mean. This is shown by the above figure, which indicates that this excess RMSE is \textit{always} positive.
-
-An investigation into the individual square forecast errors found that 99.97580645\% of all forecasts had a smaller square error when the mean was assumed to be zero. Furthermore, it was found that \textit{all} estimates that assumed a zero mean resulted in a higher volatility forecast, implying that inflating the historical estimate may lead to improved results.
-
-Assuming a mean of zero in a volatility estimate, however, seems to contradict traditional statistical rationale. In an attempt to understand this phenomenon the validity of using the sample mean to forecast the future out-of-sample realized mean is investigated in a similar manner to volatility.
-
-\SubSub{sec5.3.3.4}{5.3.3.4 Investigating the Predictive Capability of the Mean:}
-Poon (2005) suggested that the improved predictive power when mean assuming a mean of zero may be related to the statistical properties of the sample mean. However she gave no indication of what these statistical properties were, simply noting that they make the sample mean an inaccurate measure of the true mean, especially in small samples.
-
-The forecast techniques of the (k,T) model are applied to mean. \textit{k} years of past data are used as an estimate and it is assumed to be zero. Results are compared against the realized mean in the following T years and RMSE as estimated.
-
-If Poon is correct the mean forecast of zero should have a smaller RMSE than the mean calculated from the sample and there should be an excess RMSE.
-
-\Fig{Figure 5.3.3.4.1:}{Plot of Excess RMSE Observed in Sample Mean over a Mean Assumed to be Zero:}{fig5_3_3_4_1}{0.85\textwidth}
-
-The above graph seems to indicate that for historical samples of less than 3 years assuming a mean of zero \textit{does} lead to a lower RMSE than estimating it from the sample and thus the sample mean may be a poor forecast in smaller samples.
-
-\SubSub{sec5.3.4}{5.3.4 The Volatility Proxy:}
-The above investigation implies that best historical estimate of future volatility comes from a historical estimate using all 13 years of monthly data available, with a mean assumed to be zero. The resultant proxy is an annualized standard deviation estimate of approximately 22\%.
-
-% =================================================================================
-\Section{sec6}{Section 6: Conclusions and Recommendation:}
-
-The illiquidity of the long-end of equity options on SAFEX, along with the inconsistencies experienced in extrapolation from the short-end imply that pragmatic methods, incorporating historical data seem necessary for aiding in the estimation of long-term implied volatility.
-
-An examination of the historical JSE ALSI Top 40 indicate that an appropriate volatility model should not sample more frequently than monthly, due to autocorrelation and should incorporate leptokurtotic equity returns and volatility clustering.
-
-The examination of Fidlewski’s (\textit{k},T) model concluded that an optimal deterministic estimate of historical volatility is estimated by using the maximum possible historical sample, and assuming a mean of zero. This is possibly due to the poor forecasting power of the sample mean in small samples and the resulting volatility estimate of 22\%.
-
-A clear statistical rationale for assuming a mean of zero is still unclear and it is recommended that this examined greater detail in further studies. Furthermore, the use of an unconditional, deterministic volatility as a proxy implies that there is an inability for future analytical development. Incorporating both conditional time-varying volatility and a term structure of the implied volatility may lead to a more precise estimation.
-
-% =================================================================================
-\Section{refs}{References:}
-\begingroup
-\setlength{\parskip}{0.55em}\setstretch{1.2}
-\newcommand{\bib}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
-\urlstyle{same}
-
-\bib{Aase K and Persson S.1996, \textit{Valuation of the Minimum Guaranteed Return Embedded in Life Insurance Products}, The Warton Financial Institutions Center Working Paper Series}
-\bib{Alexander C. 2003, \textit{Short and Long Term Smile Effects: The Binomial Noraml Mixure Diffusion Model}, ISMA Centre Discusion Papers in Finance 2003-06}
-\bib{Alford A. and Boatsman J. 1995, \textit{Predicting Long-Term Stock Return Volatility: Implications for Accounting and Valuation of Equity Derivatives}, The Accounting Review, Vol. 70, No. 4, p 599-618}
-\bib{Craighead S. and Tenney M. 1997, \textit{Economic Scenario Generator for Insurance and Pension Rational Decision Making Under Uncertainty.} Received 2 August 2008 from \url{http://www.geocities.com}}
-\bib{Craighead S. 1998, \textit{Risk in Investment Accumulation Products of Financial Institutions,} Nationwide Life Insurance Company. Received 23 July 2008 from \url{http://www.geocities.com}}
-\bib{Figlewski S., 1997, \textit{Forecasting Volatility}, Financial Markets, Institutions \& Instruments, Vol. 6, No. 12}
-\bib{Finkelstein G. , McWilliam E., Nagle S. ,de Beus P., van Leijenhorst R., Maas L., Cui J. 2003, ‘Guarantee and embedded Options’. Proceeds from the AFIR Colloqium, Maastricht, Netherlands}
-\bib{Foroughi K., Jones I. and Dardis A. 2003\textit{, Investment Guarantees in the South African Life Insurance Industry}, South African Actuarial Journal, Vol. 3, p 9–75}
-\bib{Hardly M. and Hardy P. 2004, \textit{Regime Switching Equity Model Workbook.} Received 10 August 2008 from \url{http://www.soa.org}}
-\bib{Hardy M. 2003, Investment Guarantees John Wiley \& Sons Inc, Canada}
-\bib{Author(s): Heynen R., Angelien Kemna A. and Vorst T. 1994, \textit{Analysis of the Term Structure of Implied Volatilities,} The Journal of Financial and Quantitative Analysis, Vol. 29, No. 1, pp. 31- 56}
-\bib{Homes C. 2007, Barry and Hibbert Discussion Paper \textit{Extrapolation of equity –option implied volatility –SA and other illiquid markets}.}
-\bib{JSE Limited 2008, \textit{Can-do Options} [Brochure], JSE Limited}
-\bib{Løchte Jørgensen P. 2001, \textit{Life insurance contracts with embedded options}, Centre for Analytical Finance Working Paper Series No. 96}
-\bib{Lux T. and Marchesi M. 2000, \textit{Volatility Clustering in Financial Markets: A Micrsimulation of Interacting Agents,} International Journal of Theoretical and Applied Finance, Vol. 3,No. 4}
-\bib{Mandelbrot B. 1982, The Fractal Geometry of Nature, Macmillan}
-\bib{Mixon S. 2007, \textit{Implied Volatility Term Structure of Stock Index Options,} Journal of Empirical Finance, Vol. 14, p 333-354}
-\bib{Morrison S. 2007, \textit{Extrapolation of Equity Implied Volatility,} Barry and Hibbert Statement of Practices 2007}
-\bib{Poon S. 2005, \textit{A practical guide to forecasting financial market volatility}, John Wiley \& Sons Ltd, London}
-\bib{Price Waterhouse Coopers 2008,Price Waterhouse Coopers 2008 PGN 110 Calibration Survey.}
-\bib{The Investment Guarantees Subcommittee of the Life Assurance Committee of the Actuarial Society 2008, ‘\textit{PGN110: Allowance for Embedded Investment Derivatives’}}
-\endgroup
-
-% =================================================================================
-\clearpage\phantomsection\label{appA}
-{\bfseries Appendix A: Stochastic Models\par}
-\vspace{1em}
-\begin{table}[H]\TabCap{\upshape Table 1.1: MLE Estimates of the Lognormal and 2 State RSLN Model}\tabsetup
-\begin{tabular}{lr@{\hspace{3.5em}}lr}
-\toprule
-\multicolumn{2}{l}{\textbf{Log Normal Model}} & \multicolumn{2}{l}{\textbf{2 State RSLN Model}\footnotemark} \\
-\midrule
-$\mu$ & 1.07514\% & $\mu_1$ & 0.0125 \\
-$\sigma$ & 6.27854\% & $\mu_2$ & -0.0163 \\
-Skewness & -1.1504 & $\sigma_1$ & 0.0348 \\
-Kurtosis & 5.2439 & $\sigma_2$ & 0.0777 \\
- & & $p_{1,2}$ & 0.0360 \\
- & & $p_{2,1}$ & 0.2110 \\
-\bottomrule
-\end{tabular}
+\tableofcontents
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+%=====================================================================
+%   MAIN MATTER
+%=====================================================================
+\mainmatter
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\makeatletter\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter.\ #1}{}}\makeatother
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\input{body}
+
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\markboth{References}{}
+\input{refs}
+
+%=====================================================================
+%   APPENDICES
+%=====================================================================
+\appendix
+
+\chapter{Stochastic Models}
+\label{appA}
+\begin{table}[H]
+  \centering\TabNum{1.1}\caption{MLE Estimates of the Lognormal and 2 State RSLN Model}\tabsetup
+  \begin{tabular}{lr@{\hspace{3.5em}}lr}
+  \toprule
+  \multicolumn{2}{l}{\textbf{Log Normal Model}} & \multicolumn{2}{l}{\textbf{2 State RSLN Model}\footnotemark} \\
+  \midrule
+  $\mu$ & 1.07514\% & $\mu_1$ & 0.0125 \\
+  $\sigma$ & 6.27854\% & $\mu_2$ & -0.0163 \\
+  Skewness & -1.1504 & $\sigma_1$ & 0.0348 \\
+  Kurtosis & 5.2439 & $\sigma_2$ & 0.0777 \\
+   & & $p_{1,2}$ & 0.0360 \\
+   & & $p_{2,1}$ & 0.2110 \\
+  \bottomrule
+  \end{tabular}
 \end{table}
 \footnotetext{These RSLN estimates results were not examined thoroughly, owing to concerns over the spreadsheet model, which makes the estimates questionable}
 
-% =================================================================================
-\clearpage\phantomsection\label{appB}
-\textbf{Appendix B:} Empirical Investigation of the JSE ALSI Top 40
-\vspace{0.5em}
+\chapter{Empirical Investigation of the JSE ALSI Top 40}
+\label{appB}
+\newcommand{\AppFig}[4]{\begin{figure}[H]\centering
+  \includegraphics[width=#3]{#1}\FigNum{#2}\caption[#4]{}\end{figure}}
 
-\Fig{Figure 1.1:}{}{figB_1_1}{0.88\textwidth}
-\Fig{Figure 1.2:}{}{figB_1_2}{0.88\textwidth}
-\Fig{Figure 1.3}{}{figB_1_3}{0.72\textwidth}
-\Fig{Figure 1.4:}{}{figB_1_4}{0.72\textwidth}
-\Fig{Figure 1.5}{}{figB_1_5}{0.88\textwidth}
-\Fig{Figure 1.6:}{}{figB_1_6}{0.88\textwidth}
-\Fig{Figure 1.7:}{}{figB_1_7}{0.88\textwidth}
-\Fig{Figure 1.8:}{}{figB_1_8}{0.88\textwidth}
-\Fig{Figure 1.9:}{}{figB_1_9}{0.88\textwidth}
-\Fig{Figure 1.10:}{}{figB_1_10}{0.88\textwidth}
-\Fig{Figure 1.11:}{}{figB_1_11}{0.88\textwidth}
-\Fig{Figure 1.12:}{}{figB_1_12}{0.88\textwidth}
+\AppFig{figB_1_1}{1.1}{0.75\textwidth}{Monthly Fluctuation of the JSE ALSI Top40}
+\AppFig{figB_1_2}{1.2}{0.75\textwidth}{Normal Values with Mean and Variance from Monthly Log Return Sample}
+\AppFig{figB_1_3}{1.3}{0.55\textwidth}{Histogram of Monthly Log Returns}
+\AppFig{figB_1_4}{1.4}{0.55\textwidth}{Quantile-Quantile Plot on Monthly Log Return on JSE Top 40}
+\AppFig{figB_1_5}{1.5}{0.75\textwidth}{Partial Autocorrelation of Daily Log Return on JSE Top40}
+\AppFig{figB_1_6}{1.6}{0.75\textwidth}{Partial Autocorrelation of Monthly Log Return on JSE Top40}
+\AppFig{figB_1_7}{1.7}{0.75\textwidth}{Patial Autocorrealtion of Square Daily Log Return of JSE ALSI Top40}
+\AppFig{figB_1_8}{1.8}{0.75\textwidth}{Patial Autocorrealtion of Square Monthly Log Return of JSE ALSI Top40}
+\AppFig{figB_1_9}{1.9}{0.75\textwidth}{Autocorrealtion of Absolute Daily Log Return of JSE ALSI Top40}
+\AppFig{figB_1_10}{1.10}{0.75\textwidth}{Patial Autocorrealtion of Absolute Daily Log Return of JSE ALSI Top40}
+\AppFig{figB_1_11}{1.11}{0.75\textwidth}{Autocorrealtion of Absolute Monthly Log Return of JSE ALSI Top40}
+\AppFig{figB_1_12}{1.12}{0.75\textwidth}{Patial Autocorrealtion of Abosulte Monthly Log Return of JSE ALSI Top40}
 
-\begin{table}[H]\TabCap{\upshape Table 1.1: \itshape Summary Portmanteau Tests on Square Log Returns}\tabsetup
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{\textbf{Daily}} & \multicolumn{2}{c}{\textbf{Monthly}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Maximum Lag} & Test Statistic & P Value & Test Statistic & P Value \\
-\midrule
-5 & 778.8064 & \sig{0.000000} & 17.60508 & \sig{0.003484} \\
-10 & 1124.012 & \sig{0.000000} & 36.57757 & \sig{0.000067} \\
-15 & 1420.123 & \sig{0.000000} & 42.59848 & \sig{0.000182} \\
-\bottomrule
-\end{tabular}
+\begin{table}[H]
+  \centering\TabNum{1.1}\caption{Summary Portmanteau Tests on Square Log Returns}\tabsetup
+  \begin{tabular}{lrrrr}
+  \toprule
+   & \multicolumn{2}{c}{\textbf{Daily}} & \multicolumn{2}{c}{\textbf{Monthly}} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  \textbf{Maximum Lag} & Test Statistic & P Value & Test Statistic & P Value \\
+  \midrule
+  5 & 778.8064 & \sig{0.000000} & 17.60508 & \sig{0.003484} \\
+  10 & 1124.012 & \sig{0.000000} & 36.57757 & \sig{0.000067} \\
+  15 & 1420.123 & \sig{0.000000} & 42.59848 & \sig{0.000182} \\
+  \bottomrule
+  \end{tabular}
 \end{table}
 
 \end{document}
