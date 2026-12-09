@@ -50,7 +50,7 @@ EDUCATION
 Master of Science (MSc), Computer Science — University of the Witwatersrand, Johannesburg | Dec 2022
 Dissertation: Exploring latent regularisation bias in disentangled representation learning.
 Bachelor of Business Science (BBusSci), Actuarial Science & Quantitative Finance — University of Cape Town, Cape Town | Dec 2009
-Research report: Examining South African long-term implied equity volatility.
+Quantitative Finance Project: Examining South African long-term implied equity volatility.
 
 CERTIFICATIONS
 Fellow of the Institute and Faculty of Actuaries (FIA), UK — Life Insurance — Institute and Faculty of Actuaries | Dec 2018
