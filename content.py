@@ -138,8 +138,8 @@ EDUCATION = [
         "disentangled representation learning.",
     },
     {
-        "title": "Bachelor of Business Science (BBusSci), Actuarial Science & "
-        "Quantitative Finance",
+        "title": "Bachelor of Business Science (BBusSci), Actuarial Science in the "
+        "field of Quantitative Finance",
         "org": "University of Cape Town, Cape Town",
         "dates": "Dec 2009",
         "note": "Quantitative Finance Project: Examining South African long-term implied "
