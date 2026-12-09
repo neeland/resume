@@ -11,6 +11,7 @@ Live page: <https://neeland.github.io/resume/> (GitHub Pages, served from `main`
 | `Neelan_Pather_Resume_ATS.pdf`, `Neelan_Pather_Resume.txt` | Single-column, parser-safe versions for upload portals and resume scanners. |
 | `Neelan_Pather.vcf` | The contact card behind the page's **Save to Contacts** button (vCard 3.0: name, Old Mutual Insure, Manager: Data Science, phone, email, links, photo). Edit the text lines by hand. |
 | `reference/` | The original PDF the design is based on. |
+| `research/bbussci/` | The BBusSci research report (UCT, 2008), *Examining South African Long-Term Implied Equity Volatility*, re-typeset in LaTeX: the original wording word for word, new layout. Figures are cropped as vectors from the original PDF. Linked from the Education section. |
 
 ## Designed resume
 
@@ -19,6 +20,13 @@ on the page (opens the print dialog; choose "Save as PDF"), or run:
 
 ```bash
 ./build_pdf.sh   # writes the day and night PDFs with headless Chrome
+```
+
+## Research report
+
+```bash
+brew install tectonic
+cd research/bbussci && tectonic BBusSci_ResearchReport_Reformatted26.tex
 ```
 
 ## ATS version
