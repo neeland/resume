@@ -6,8 +6,11 @@
 %   Re-typeset on the UCT thesis LaTeX template published by the
 %   Department of Electrical Engineering, University of Cape Town
 %   (github.com/UCT-EEE-department/uct-thesis-template, July 2026):
-%   its book layout, EB Garamond type, 1.5 cm margins, title page,
-%   declaration page, contents, caption and table styles.
+%   its book layout, EB Garamond type, 1.5 cm margins, declaration page,
+%   contents, caption and table styles. Styled to the UCT Brand Guidelines
+%   (Our Identity, July 2024): UCT colours, Montserrat headers (the
+%   guidelines' stand-in for Gotham), Garamond body copy, and the corporate
+%   horizontal logo on the title page.
 %
 %   The wording is the original report's, word for word, its spelling
 %   included. Figures are cropped, as vectors, from the original PDF.
@@ -28,7 +31,7 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[bottom]{footmisc}
-\usepackage{tocloft}
+\usepackage[titles]{tocloft}
 \usepackage{calc}
 \usepackage{fix-cm}
 \usepackage[dvipsnames,table]{xcolor}
@@ -64,12 +67,11 @@
 \newcommand{\country}{South Africa}
 \newcommand{\thesisyear}{2008}
 \newcommand{\key}{South African long-term implied equity volatility, Embedded Derivatives, PGN 110, JSE Top 40 idiosyncrasies, unconditional volatility}
-\newcommand{\logo}{\includegraphics[height=3.5cm]{logo_uct.png}}
 
 \setlength{\parskip}{10pt}
 \setlength{\parindent}{0pt}
 
-\captionsetup{width=0.8\textwidth, font=footnotesize, labelfont=bf}
+\captionsetup{width=0.8\textwidth, font=footnotesize, labelfont={color=uctdark,bf}}
 
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
 
@@ -78,10 +80,10 @@
     \par\noindent\makebox[8cm][l]{#1}}
 
 % Contents (template's tocloft settings)
-\renewcommand{\cftchapfont}{\normalfont\bfseries}
+\renewcommand{\cftchapfont}{\HeadMedium\small\color{uctdark}}
 \renewcommand{\cftsecfont}{\normalfont}
 \renewcommand{\cftsubsecfont}{\normalfont}
-\renewcommand{\cftchappagefont}{\normalfont\bfseries}
+\renewcommand{\cftchappagefont}{\HeadMedium\small\color{uctdark}}
 \renewcommand{\cftsecpagefont}{\normalfont}
 \renewcommand{\cftsubsecpagefont}{\normalfont}
 \setlength{\cftbeforechapskip}{5pt}
@@ -102,8 +104,15 @@
 
 % Chapter headings (template)
 \titleformat{\chapter}[display]
-  {\normalfont\huge\bfseries\raggedright}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{10pt}{40pt}
+  {\raggedright}{\HeadMedium\large\color{uctblue}\chaptertitlename\ \thechapter}{6pt}
+  {\HeadThin\fontsize{27}{33}\selectfont\color{uctdark}}[{\color{uctblue}\vspace{8pt}\titlerule[1.2pt]}]
+\titleformat{name=\chapter,numberless}[block]
+  {\raggedright}{}{0pt}
+  {\HeadThin\fontsize{27}{33}\selectfont\color{uctdark}}[{\color{uctblue}\vspace{8pt}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{10pt}{28pt}
+\titleformat{\section}{\HeadLight\Large\color{uctdark}}{\color{uctblue}\thesection}{0.8em}{}
+\titleformat{\subsection}{\HeadMedium\large\color{uctdark}}{\color{uctblue}\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\HeadMedium\normalsize\color{uctdark}}{\color{uctblue}\thesubsubsection}{0.8em}{}
 
 % The original report calls its chapters "Sections", and numbers to 5.3.3.4
 \addto\captionsbritish{\renewcommand{\chaptername}{Section}}
@@ -123,6 +132,23 @@
 
 % Significant p-values, in red as in the original
 \definecolor{sigred}{HTML}{B03A2E}
+
+%---------------------------------------------------------------------
+%   UCT BRAND (UCT Brand Guidelines, Our Identity, July 2024)
+%---------------------------------------------------------------------
+%   Colours: primary UCT blue (PANTONE 2925 C), black, white; secondary
+%   dark blue (PANTONE 2955 C) and grey (PANTONE 431 C).
+%   Type: headers in Gotham (Thin for headlines, Light for large subheads,
+%   Medium for subheads), with Montserrat when Gotham is unavailable;
+%   publication body copy in Garamond. Headers are never italic and never
+%   in upper case.
+\definecolor{uctblue}{RGB}{0,152,219}
+\definecolor{uctdark}{RGB}{0,60,105}
+\definecolor{uctgrey}{RGB}{114,128,138}
+\definecolor{uctblack}{RGB}{30,30,30}
+\newfontfamily\HeadThin{Montserrat-Thin.otf}
+\newfontfamily\HeadLight{Montserrat-Light.otf}
+\newfontfamily\HeadMedium{Montserrat-Medium.otf}
 \newcommand{\sig}[1]{\textcolor{sigred}{#1}}
 \newcommand{\kT}{(\textit{k},\textit{T})}
 
@@ -132,40 +158,26 @@
 %   TITLE PAGE (template's 0_titlepage.tex)
 %=====================================================================
 \begin{titlepage}
-    \centering
-    \vspace*{1cm}
-    \begin{Huge}
-        \bfseries\titl\par
-        \vskip 0.2cm
-    \end{Huge}
-    \begin{Large}
-        \subtitle\\*
-        \vskip 1.6cm
-    \end{Large}
-    \logo
-
-    \vskip 1.6cm
-    \begin{Large}
-        \bfseries\auth\\
-    \end{Large}
-    \begin{normalsize}
-        \vskip 2mm
-        \studentnumber\\*
-        \uni\\*
-        \city\\*
-        \country\\*
-        \vskip 1cm
-    \end{normalsize}
-    \begin{Large}
-        {\bfseries \thesisyear}
-        \vskip 0.6cm
-    \end{Large}
-    \begin{normalsize}
-        \parbox{0.8\textwidth}{\centering{\itshape Key Words:} \key}
-    \end{normalsize}
-
-    \vskip 0.9cm
-    \includegraphics[height=4.6cm]{cover_chart.png}
+    \raggedright\setlength{\parskip}{0pt}
+    \includegraphics[width=105mm]{logo_uctH.jpeg}\par
+    \vspace{3.2cm}
+    {\HeadMedium\large\color{uctblue}\subtitle\par}
+    \vspace{0.5cm}
+    {\HeadThin\fontsize{34}{42}\selectfont\color{uctdark}\titl\par}
+    \vspace{0.7cm}
+    {\color{uctblue}\rule{\textwidth}{1.2pt}}\par
+    \vspace{0.7cm}
+    {\HeadLight\Large\color{uctblack}Neelan Pather\par}
+    \vspace{0.25cm}
+    {\HeadLight\normalsize\color{uctgrey}\studentnumber\par
+     \uni\par
+     \city, \country\par}
+    \vspace{0.5cm}
+    {\HeadMedium\Large\color{uctblue}\thesisyear\par}
+    \vspace{0.9cm}
+    \parbox{0.82\textwidth}{{\HeadMedium\small\color{uctdark}Key Words}\par\vspace{2pt}\key}
+    \vfill
+    \hfill\includegraphics[height=4.8cm]{cover_chart.png}
 \end{titlepage}
 
 %=====================================================================
@@ -211,9 +223,9 @@ This project investigates the importance of the long-term implied equity volatil
 \mainmatter
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
-\fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\HeadLight\footnotesize\color{uctgrey}\nouppercase{\leftmark}}
+\fancyhead[R]{\HeadLight\footnotesize\color{uctgrey}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{{\color{uctblue}\hrule height\headrulewidth width\headwidth}}
 \makeatletter\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter.\ #1}{}}\makeatother
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
 
