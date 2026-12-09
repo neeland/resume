@@ -20,14 +20,14 @@
 %           (or pdflatex, twice)
 %   Text:   body.tex (Sections 1-6), refs.tex (References)
 %=====================================================================
-\documentclass[a4paper,11pt,oneside]{book}
+\documentclass[a4paper,12pt,oneside]{book}
 
 %---------------------------------------------------------------------
 %   PACKAGES (from the UCT template's 0_main.tex)
 %---------------------------------------------------------------------
 \usepackage[british]{babel}
 \usepackage{setspace}
-\usepackage[margin=1.5cm]{geometry}
+\usepackage[margin=2.54cm]{geometry}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[bottom]{footmisc}
@@ -35,7 +35,13 @@
 \usepackage{calc}
 \usepackage{fix-cm}
 \usepackage[dvipsnames,table]{xcolor}
-\usepackage{ebgaramond}
+\usepackage{fontspec}
+% Body in Charter at 12pt with 1-inch margins, matching the weight of the
+% author's MSc research report (Wits, 2022).
+\setmainfont{XCharter}[
+  Extension=.otf, Ligatures=TeX,
+  UprightFont=*-Roman, ItalicFont=*-Italic,
+  BoldFont=*-Bold, BoldItalicFont=*-BoldItalic]
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{caption}
@@ -80,10 +86,10 @@
     \par\noindent\makebox[8cm][l]{#1}}
 
 % Contents (template's tocloft settings)
-\renewcommand{\cftchapfont}{\HeadMedium\small\color{uctdark}}
+\renewcommand{\cftchapfont}{\HeadStrong\small\color{uctdark}}
 \renewcommand{\cftsecfont}{\normalfont}
 \renewcommand{\cftsubsecfont}{\normalfont}
-\renewcommand{\cftchappagefont}{\HeadMedium\small\color{uctdark}}
+\renewcommand{\cftchappagefont}{\HeadStrong\small\color{uctdark}}
 \renewcommand{\cftsecpagefont}{\normalfont}
 \renewcommand{\cftsubsecpagefont}{\normalfont}
 \setlength{\cftbeforechapskip}{5pt}
@@ -96,6 +102,8 @@
 \setlength{\cftchapnumwidth}{\widthof{\textbf{Appendix~999~}}}
 \setlength{\cftfignumwidth}{\widthof{5.3.3.3.1\quad}}
 \setlength{\cfttabnumwidth}{\widthof{5.3.3.3.1\quad}}
+\setlength{\cftsubsubsecnumwidth}{\widthof{5.3.3.3\quad}}
+\setlength{\emergencystretch}{3em}
 \makeatletter
 \g@addto@macro\appendix{%
   \addtocontents{toc}{%
@@ -104,15 +112,15 @@
 
 % Chapter headings (template)
 \titleformat{\chapter}[display]
-  {\raggedright}{\HeadMedium\large\color{uctblue}\chaptertitlename\ \thechapter}{6pt}
-  {\HeadThin\fontsize{27}{33}\selectfont\color{uctdark}}[{\color{uctblue}\vspace{8pt}\titlerule[1.2pt]}]
+  {\raggedright}{\HeadStrong\large\color{uctblue}\chaptertitlename\ \thechapter}{6pt}
+  {\HeadDisplay\fontsize{27}{33}\selectfont\color{uctdark}}[{\color{uctblue}\vspace{8pt}\titlerule[1.2pt]}]
 \titleformat{name=\chapter,numberless}[block]
   {\raggedright}{}{0pt}
-  {\HeadThin\fontsize{27}{33}\selectfont\color{uctdark}}[{\color{uctblue}\vspace{8pt}\titlerule[1.2pt]}]
+  {\HeadDisplay\fontsize{27}{33}\selectfont\color{uctdark}}[{\color{uctblue}\vspace{8pt}\titlerule[1.2pt]}]
 \titlespacing*{\chapter}{0pt}{10pt}{28pt}
-\titleformat{\section}{\HeadLight\Large\color{uctdark}}{\color{uctblue}\thesection}{0.8em}{}
-\titleformat{\subsection}{\HeadMedium\large\color{uctdark}}{\color{uctblue}\thesubsection}{0.8em}{}
-\titleformat{\subsubsection}{\HeadMedium\normalsize\color{uctdark}}{\color{uctblue}\thesubsubsection}{0.8em}{}
+\titleformat{\section}{\HeadStrong\Large\color{uctdark}}{\color{uctblue}\thesection}{0.8em}{}
+\titleformat{\subsection}{\HeadStrong\large\color{uctdark}}{\color{uctblue}\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\HeadStrong\normalsize\color{uctdark}}{\color{uctblue}\thesubsubsection}{0.8em}{}
 
 % The original report calls its chapters "Sections", and numbers to 5.3.3.4
 \addto\captionsbritish{\renewcommand{\chaptername}{Section}}
@@ -146,9 +154,11 @@
 \definecolor{uctdark}{RGB}{0,60,105}
 \definecolor{uctgrey}{RGB}{114,128,138}
 \definecolor{uctblack}{RGB}{30,30,30}
-\newfontfamily\HeadThin{Montserrat-Thin.otf}
-\newfontfamily\HeadLight{Montserrat-Light.otf}
-\newfontfamily\HeadMedium{Montserrat-Medium.otf}
+% Header weights stepped up from the guidelines' Thin/Light/Medium to
+% Bold/Medium for a weightier page.
+\newfontfamily\HeadDisplay{Montserrat-Bold.otf}
+\newfontfamily\HeadText{Montserrat-Medium.otf}
+\newfontfamily\HeadStrong{Montserrat-Bold.otf}
 \newcommand{\sig}[1]{\textcolor{sigred}{#1}}
 \newcommand{\kT}{(\textit{k},\textit{T})}
 
@@ -161,21 +171,21 @@
     \raggedright\setlength{\parskip}{0pt}
     \includegraphics[width=105mm]{logo_uctH.jpeg}\par
     \vspace{3.2cm}
-    {\HeadMedium\large\color{uctblue}\subtitle\par}
+    {\HeadStrong\large\color{uctblue}\subtitle\par}
     \vspace{0.5cm}
-    {\HeadThin\fontsize{34}{42}\selectfont\color{uctdark}\titl\par}
+    {\HeadDisplay\fontsize{34}{42}\selectfont\color{uctdark}\titl\par}
     \vspace{0.7cm}
     {\color{uctblue}\rule{\textwidth}{1.2pt}}\par
     \vspace{0.7cm}
-    {\HeadLight\Large\color{uctblack}Neelan Pather\par}
+    {\HeadText\Large\color{uctblack}Neelan Pather\par}
     \vspace{0.25cm}
-    {\HeadLight\normalsize\color{uctgrey}\studentnumber\par
+    {\HeadText\normalsize\color{uctgrey}\studentnumber\par
      \uni\par
      \city, \country\par}
     \vspace{0.5cm}
-    {\HeadMedium\Large\color{uctblue}\thesisyear\par}
+    {\HeadStrong\Large\color{uctblue}\thesisyear\par}
     \vspace{0.9cm}
-    \parbox{0.82\textwidth}{{\HeadMedium\small\color{uctdark}Key Words}\par\vspace{2pt}\key}
+    \parbox{0.82\textwidth}{{\HeadStrong\small\color{uctdark}Key Words}\par\vspace{2pt}\key}
     \vfill
     \hfill\includegraphics[height=4.8cm]{cover_chart.png}
 \end{titlepage}
@@ -223,8 +233,8 @@ This project investigates the importance of the long-term implied equity volatil
 \mainmatter
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\HeadLight\footnotesize\color{uctgrey}\nouppercase{\leftmark}}
-\fancyhead[R]{\HeadLight\footnotesize\color{uctgrey}\thepage}
+\fancyhead[L]{\HeadText\footnotesize\color{uctgrey}\nouppercase{\leftmark}}
+\fancyhead[R]{\HeadText\footnotesize\color{uctgrey}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{{\color{uctblue}\hrule height\headrulewidth width\headwidth}}
 \makeatletter\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter.\ #1}{}}\makeatother
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
