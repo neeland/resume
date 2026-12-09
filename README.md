@@ -32,3 +32,9 @@ python3 -m venv .venv
 ```
 
 `LINKEDIN` in `content.py` is still a placeholder; set the real handle before sending.
+
+## Wiki
+
+The [wiki](https://github.com/neeland/resume/wiki) is generated: `.github/workflows/wiki-sync.yml`
+runs `scripts/build_wiki.py` on every push to `main` (README → Home, `content.py` → Resume).
+Edit the repo, not the wiki. To build it locally: `python3 scripts/build_wiki.py <dir>`.
