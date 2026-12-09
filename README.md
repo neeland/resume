@@ -26,7 +26,7 @@ on the page (opens the print dialog; choose "Save as PDF"), or run:
 
 ```bash
 brew install tectonic
-cd research/bbussci && tectonic BBusSci_ResearchReport_Reformatted26.tex
+cd research/bbussci && tectonic BBusSci_QuantitativeFinanceProject_Reformatted26.tex
 ```
 
 ## ATS version
