@@ -142,7 +142,7 @@ EDUCATION = [
         "Quantitative Finance",
         "org": "University of Cape Town, Cape Town",
         "dates": "Dec 2009",
-        "note": "Research report: Examining South African long-term implied "
+        "note": "Quantitative Finance Project: Examining South African long-term implied "
         "equity volatility.",
     },
 ]
